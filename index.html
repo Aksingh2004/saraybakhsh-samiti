@@ -2777,8 +2777,8 @@ const a=el("div",null,"row3"),b=el("div",null,"row3");M.forEach((m,k)=>(k<3?a:b)
 /* एडमिन: सिर्फ़ मेन्यू से खुले */
 {const A=$("admin"),bar=el("div"),x=el("button","✕ बंद करें");bar.id="abar";bar.append(el("span","⚙️ एडमिन पैनल"),x);A.prepend(bar);
 const sync=()=>{const o=location.hash==="#admin";A.classList.toggle("open",o);document.body.style.overflow=o?"hidden":""};x.onclick=()=>{history.replaceState(null,"",location.pathname);sync()};addEventListener("hashchange",sync);sync();
-const P2=$("panel"),head=P2.firstElementChild,TB=[["money","💰","हिसाब"],["pay","✅","जाँच"],["news","📢","सूचना"],["photo","🖼️","फोटो"],["team","👥","सदस्य"],["set","⚙️","सेटिंग"],["join","📝","आवेदन"]],nav=el("div");nav.id="anav";P2.append(nav);
-const of=q=>{const h=c=>q.matches(c)||q.querySelector(c);return h("#mreq")?"join":h("#pend")?"pay":h("#nt")?"news":h("#af,#ap")?"photo":h("#ml")?"team":h("#p1,#nid,#uid,#sp")?"set":"money"};let cur="money";
+const P2=$("panel"),head=P2.firstElementChild,TB=[["money","💰","हिसाब"],["pay","✅","जाँच"],["news","📢","सूचना"],["photo","🖼️","फोटो"],["team","👥","सदस्य"],["set","⚙️","सेटिंग"]],nav=el("div");nav.id="anav";P2.append(nav);
+const of=q=>{const h=c=>q.matches(c)||q.querySelector(c);return h("#mreq")?"pay":h("#pend")?"pay":h("#nt")?"news":h("#af,#ap")?"photo":h("#ml")?"team":h("#p1,#nid,#uid,#sp")?"set":"money"};let cur="money";
 const show=()=>{[...P2.children].forEach(q=>{if(q!==head&&q!==nav)q.hidden=of(q)!==cur});[...nav.children].forEach((b,i)=>b.className=TB[i][0]===cur?"on":"")};
 TB.forEach(([k,ic,t])=>{const b=el("button",t);b.prepend(el("span",ic));b.onclick=()=>{cur=k;show();A.scrollTop=0};nav.append(b)});show();
 if(db){const a9=admin;admin=async function(){await a9();const m=$("today").textContent.match(/₹[-\d,.]+/g);if(m&&m.length===4){const g=el("div",null,"tiles");["आज नकद","आज ऑनलाइन","आज खर्च","आज बाकी"].forEach((l,i)=>{const d=el("div",l);d.append(el("span",m[i]));g.append(d)});$("today").replaceChildren(g)}show()}}}
@@ -3025,7 +3025,7 @@ const all=B("सभी सदस्यों के कार्ड नंबर
 const one=B("कार्ड बनाएँ",async()=>{const name=nm.value.trim();if(name.length<2){alert("नाम भरें");return}let url=null;if(pf.files[0])try{url=await window.up3(pf.files[0],"card-")}catch(e){alert("फोटो अपलोड नहीं हुई: "+e.message);return}const r=await add(name,rl.value.trim()||"सदस्य",url);if(r){nm.value=rl.value=pf.value="";cards();open(r)}});
 tbox.replaceChildren(H1("ID कार्ड"),all,nm,rl,pf,one,view,list);const ml0=el("ul");ml0.id="ml";ml0.hidden=true;tbox.append(ml0);if(mmb)tbox.append(...mmb.childNodes),mmb.remove();
 const ib=[...$("panel").children].find(n=>n.querySelector&&n.querySelector("h3")?.textContent==="निमंत्रण कार्ड");if(ib){$("nt").closest(".box").append(...ib.childNodes);ib.remove()}
-const a12=admin;admin=async function(){await a12();cards();const {data,error}=await db.from("admin_log").select("*").order("login_at",{ascending:false}).limit(50);const f=v=>new Date(v).toLocaleString("hi-IN",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Kolkata"});hist.replaceChildren(...(error?[el("li","पहले नया SQL चलाएँ।")]:data.map(r=>el("li",`${r.name} • आया: ${f(r.login_at)} • गया: ${r.logout_at?f(r.logout_at):"लॉगआउट नहीं किया (आख़िरी बार "+f(r.last_seen)+")"}`))))}}}
+const a12=admin;admin=async function(){await a12();cards();const {data,error}=await db.from("admin_log").select("*").order("login_at",{ascending:false}).limit(50);const f=v=>new Date(v).toLocaleString("hi-IN",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Kolkata"});hist.replaceChildren(...(error?[el("li","पहले नया SQL चलाएँ।")]:data.map(r=>{const li=el("li",`${r.name} • आया: ${f(r.login_at)} • गया: ${r.logout_at?f(r.logout_at):"लॉगआउट नहीं किया (आख़िरी बार "+f(r.last_seen)+")"}`);if(!r.logout_at){const b=el("button","लॉगआउट करें");b.type="button";b.onclick=async()=>{if(!confirm(r.name+" को लॉगआउट करें?"))return;const{error}=await db.rpc("sm_kick",{n:r.name});if(error)return alert("नहीं हो पाया: "+error.message);admin()};li.append(" ",b)}return li})))}}}
 
 </script><style>
 header{border-color:color-mix(in srgb,var(--pa,#ffc54a) 45%,transparent)!important;box-shadow:none!important}header::after{opacity:.4}header::before{opacity:.55}#bg2 img.on{opacity:.62!important}
@@ -3034,23 +3034,28 @@ header{border-color:color-mix(in srgb,var(--pa,#ffc54a) 45%,transparent)!importa
 #gal figure.cur{position:relative;overflow:hidden;aspect-ratio:4/3.6;display:flex!important;flex-direction:column;justify-content:center;isolation:isolate}#gal figure.cur::before{content:"";position:absolute;inset:-20px;background:var(--bgp) center/cover;filter:blur(18px) brightness(.55);z-index:-1}
 #gal figure.cur img{width:auto!important;height:auto!important;max-width:100%!important;max-height:85%!important;margin:auto;border:0;object-fit:contain}#gal img:not([src*="-c.jpg"]){clip-path:inset(0 0 9% 0)}
 #mem input,#mem textarea{width:100%;margin:5px 0}#mem ol{font-size:.82rem;line-height:1.45;padding-left:20px}#mem label.ck{display:flex;gap:8px;font-size:.85rem}#mem label.ck input{width:auto}#ms{background:#777}#ms:not(:disabled){background:#15803d;color:#fff}
-#anav{grid-template-columns:repeat(7,1fr)!important}#mreq>div{border-top:1px solid #ddd8e8;padding:10px 0}#mreq button,#mtabs button{margin:3px}#mreq img{width:64px;height:76px;object-fit:cover;border-radius:6px}
+#mreq>div{border-top:1px solid #ddd8e8;padding:10px 0}#mreq button,#mtabs button{margin:3px}#mreq img{width:64px;height:76px;object-fit:cover;border-radius:6px}
 @media(prefers-reduced-motion:reduce){.bell{animation:none}}
+.arch2{border:4px solid #e3b25c!important;border-bottom:0!important;box-shadow:inset 0 0 0 3px #7a2a4a!important;background:#2a0926cc!important}.arch2::before,.arch2::after{width:3px!important;background:#e3b25c!important;opacity:.6!important}
+.bell{top:0!important;padding-top:22px;line-height:0;filter:drop-shadow(0 3px 5px #0008)}.bell::before{content:"";position:absolute;top:0;left:50%;width:2px;height:24px;background:#e3b25c}.bell svg{width:28px;height:35px}
+#mf>p:first-child{text-align:center;line-height:1.75;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid #e3b25c55;text-wrap:balance}#mf>p:first-child b{display:block;font-size:1.5rem;color:var(--gold);margin-bottom:8px}
+#nsc li{display:none!important}#nsc li.on{display:block!important;animation:inR .7s ease}@keyframes inR{from{transform:translateX(100%);opacity:0}to{transform:none;opacity:1}}#nsc{overflow-x:hidden;margin-top:18px}#nsc ol{padding:0;margin:0;list-style:none}
 </style>
 <script>
 (()=>{
 const g=id=>document.getElementById(id),H=(t,h)=>{const e=document.createElement(t);e.innerHTML=h||"";return e},T=(t,x)=>{const e=document.createElement(t);e.textContent=x;return e};
-const ar=document.querySelector(".arch2"),hd=ar.parentElement;[["left","8%"],["right","8%"]].forEach(([s,v])=>{const b=H("span",'<svg viewBox="0 0 24 30" width="26" height="33" fill="#ffc54a" aria-hidden="true"><path d="M11 0h2v6h-2zM12 5c-5 0-7 4-7 9v6l-3 4h20l-3-4v-6c0-5-2-9-7-9z"/><circle cx="12" cy="27" r="3"/></svg>');b.className="bell";b.style[s]=v;b.setAttribute("aria-hidden","true");ar.append(b)});
+const ar=document.querySelector(".arch2"),hd=ar.parentElement;[["left","8%"],["right","8%"]].forEach(([s,v])=>{const b=H("span",'<svg viewBox="0 0 24 30" width="26" height="33" fill="#ffc54a" aria-hidden="true"><path d="M11 0h2v6h-2zM12 5c-5 0-7 4-7 9v6l-3 4h20l-3-4v-6c0-5-2-9-7-9z"/><circle cx="12" cy="27" r="3"/></svg>');b.className="bell";b.style[s]=v;b.setAttribute("aria-hidden","true");hd.append(b)});
 const nb=g("nbar"),nbox=g("nbox");
 if(nb&&nbox){hd.after(nb);const ol=nbox.querySelector("ol"),sc=H("div");sc.id="nsc";ol.before(sc);sc.append(ol);const sig=T("p","— सराय बख्श नवयुवक पूजा समिति");sig.id="nsig";nbox.append(sig);
-let y=0,wait=0,hold=0;sc.addEventListener("pointerdown",()=>hold=60);
-setInterval(()=>{const max=sc.scrollHeight-sc.clientHeight;if(max<2||matchMedia("(prefers-reduced-motion: reduce)").matches)return;if(hold){hold--;y=sc.scrollTop;return}if(y>=max){if(++wait>30){y=0;wait=0;sc.scrollTop=0}return}y+=.6;sc.scrollTop=y},60)}
+let y=0,wait=0,hold=0,cur=0,age=0;const slide=k=>{const L=ol.querySelectorAll("li");if(!L.length)return;cur=k%L.length;L.forEach((li,j)=>li.classList.toggle("on",j===cur));y=0;wait=0;age=0;sc.scrollTop=0};new MutationObserver(()=>slide(0)).observe(ol,{childList:true});slide(0);
+setInterval(()=>{age++;const max=sc.scrollHeight-sc.clientHeight;if(age>=6&&!hold&&(max<2||sc.scrollTop>=max-1))slide(cur+1)},1000);sc.addEventListener("pointerdown",()=>hold=60);
+setInterval(()=>{const max=sc.scrollHeight-sc.clientHeight;if(max<2||matchMedia("(prefers-reduced-motion: reduce)").matches)return;if(hold){hold--;y=sc.scrollTop;return}if(y>=max){return}y+=.6;sc.scrollTop=y},60)}
 const gal=g("gal");if(gal){const bg=()=>gal.querySelectorAll("figure").forEach(f=>{const i=f.querySelector("img");if(i)f.style.setProperty("--bgp",`url("${i.src}")`)});new MutationObserver(bg).observe(gal,{childList:true,subtree:true});bg()}
-const F=[["n","नाम"],["f","पिता का नाम"],["a","उम्र","number"],["m","मोबाइल नंबर","tel"],["w","WhatsApp नंबर","tel"]];
-const R=["पिछले 6 महीने में समिति के कार्यों में सम्मिलित हुए हैं","कार्यक्रम में सहयोग किया है","सराय बख्श गाँव के निवासी हैं या समिति से जुड़े हुए हैं","नियम और अनुशासन का पालन करेंगे","हर कार्यक्रम में समय पर उपस्थित रहेंगे","समिति के फैसले को अंतिम मानेंगे","जानकारी बिना अनुमति बाहर नहीं देंगे","उम्र 18 वर्ष या उससे अधिक है"];
+const F=[["n","नाम"],["f","पिता का नाम (वैकल्पिक)"],["a","उम्र","number"],["m","मोबाइल / WhatsApp नंबर","tel"]];
+const R=["पिछले 6 महीने में समिति के कार्यों में सम्मिलित हुए हैं","कार्यक्रम में सहयोग किया है","सराय बख्श गाँव के निवासी हैं या समिति से जुड़े हुए हैं","नियम और अनुशासन का पालन करेंगे","हर कार्यक्रम में समय पर उपस्थित रहेंगे","समिति के फैसले को अंतिम मानेंगे","जानकारी बिना अनुमति बाहर नहीं देंगे","उम्र 18 वर्ष से कम होने पर अभिभावक की अनुमति ली है"];
 const sec=H("section",`<h2>सदस्यता</h2><div class="box" id="mf"><p><b>आपका स्वागत है</b><br>सराय बख्श नवयुवक पूजा समिति, सारण, बिहार। समिति में जुड़ने के लिए रुचि दिखाने के लिए आपका हार्दिक स्वागत है। कृपया नीचे फ़ॉर्म भरें।</p>
-<form id="mform">${F.map(([i,l,t])=>`<input id="m_${i}" placeholder="${l} *" type="${t||"text"}" required ${i==="a"?'min="18" max="99"':""} ${t==="tel"?'pattern="[6-9][0-9]{9}" maxlength="10"':'maxlength="80"'}>`).join("")}
-<textarea id="m_ad" placeholder="पता *" maxlength="250" required></textarea><label>फोटो *<input id="m_p" type="file" accept="image/*" required></label>
+<form id="mform">${F.map(([i,l,t])=>`<input id="m_${i}" placeholder="${l}${i==="f"?"":" *"}" type="${t||"text"}" ${i==="f"?"":"required"} ${i==="a"?'min="5" max="99"':""} ${t==="tel"?'pattern="[6-9][0-9]{9}" maxlength="10"':'maxlength="80"'}>`).join("")}
+<textarea id="m_ad" placeholder="पता *" maxlength="250" required></textarea><label>फोटो (वैकल्पिक)<input id="m_p" type="file" accept="image/*"></label>
 <h3>सदस्यता ग्रहण करने के नियम एवं शर्तें</h3><ol>${R.map(r=>`<li>${r}</li>`).join("")}</ol>
 <label class="ck"><input type="checkbox" id="m_ok" required>मैंने सारे नियम और शर्तें पढ़ ली हैं और मैं इनसे सहमत हूँ</label>
 <p><small>आपकी जानकारी और फोटो केवल सदस्यता जाँच के लिए समिति देखेगी।</small></p><button id="ms" disabled>जमा करें</button></form><p id="mr"></p></div>
@@ -3059,25 +3064,33 @@ sec.id="mem";g("team").after(sec);
 g("m_ok").onchange=e=>g("ms").disabled=!e.target.checked;
 const shrink=file=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas"),k=Math.min(1,420/Math.max(im.width,im.height));c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",.7))};im.onerror=no;im.src=URL.createObjectURL(file)});
 g("mform").onsubmit=async e=>{e.preventDefault();const o=g("mr");if(!g("m_ok").checked)return;if(!db)return o.textContent="अभी फ़ॉर्म उपलब्ध नहीं।";g("ms").disabled=true;o.textContent="भेजा जा रहा है…";
-try{const v=i=>g("m_"+i).value.trim(),{error}=await db.from("memberships").insert({name:v("n"),father:v("f"),age:+v("a"),mobile:v("m"),whatsapp:v("w"),address:v("ad"),photo:await shrink(g("m_p").files[0])});if(error)throw error;
+try{const file=g("m_p").files[0],pic=file?await shrink(file):null,v=i=>g("m_"+i).value.trim(),{error}=await db.from("sm_forms").insert({name:v("n"),father:v("f"),age:+v("a"),mobile:v("m"),whatsapp:v("m"),address:v("ad"),photo:pic});if(error)throw error;try{if(pic)localStorage.setItem("smPhoto"+v("m"),pic)}catch(e){}
 g("mform").hidden=true;o.textContent="धन्यवाद! आपका फ़ॉर्म सफलतापूर्वक जमा हो गया है। आपके फ़ॉर्म का जवाब 24 से 72 घंटे में आपको यहीं पर दिखेगा। कृपया थोड़ा इंतज़ार करें। सराय बख्श नवयुवक पूजा समिति, सारण, बिहार।"}
 catch(x){g("ms").disabled=false;o.textContent=x.code==="23505"?"इस मोबाइल नंबर से फ़ॉर्म पहले ही जमा है। नीचे स्थिति देखें।":"जमा नहीं हो सका। कारण: "+(x.code||"")+" "+(x.message||x)}};
-g("sb").onclick=async()=>{const o=g("so"),m=g("sm").value.trim();if(!/^\d{10}$/.test(m)||!db)return o.textContent="10 अंकों का मोबाइल नंबर भरें।";const{data,error}=await db.rpc("member_status",{m});
+g("sb").onclick=async()=>{const o=g("so"),m=g("sm").value.trim();if(!/^\d{10}$/.test(m)||!db)return o.textContent="10 अंकों का मोबाइल नंबर भरें।";const{data,error}=await db.rpc("sm_status",{m});
 if(error)return o.textContent="अभी जाँच नहीं हो सकी।";const d=data[0];o.textContent=!d?"इस नंबर से कोई आवेदन नहीं मिला।":d.status==="Approved"?`✅ Approved: सदस्यता मिल गई। आपका ID नंबर: ${d.card_no}`:d.status==="Rejected"?"❌ Rejected: इस बार स्वीकृत नहीं हुई।":"⏳ Pending: आपका फ़ॉर्म जाँच में है।";
-if(d&&d.status==="Approved"){const b=T("button","ID कार्ड डाउनलोड करें");b.onclick=()=>card(d);o.append(document.createElement("br"),b)}};
-function card(d){const c=document.createElement("canvas");c.width=640;c.height=900;const x=c.getContext("2d");x.fillStyle="#2a0926";x.fillRect(0,0,640,900);x.strokeStyle="#ffc54a";x.lineWidth=12;x.strokeRect(12,12,616,876);x.fillStyle="#ffc54a";x.textAlign="center";
+if(d&&d.status==="Approved"){const b=T("button","ID कार्ड डाउनलोड करें");try{d.photo=localStorage.getItem("smPhoto"+m)}catch(e){}card(d,o);b.onclick=()=>card(d);o.append(document.createElement("br"),b)}};
+function card(d,show){const c=document.createElement("canvas");c.width=640;c.height=900;const x=c.getContext("2d");x.fillStyle="#2a0926";x.fillRect(0,0,640,900);x.strokeStyle="#ffc54a";x.lineWidth=12;x.strokeRect(12,12,616,876);x.fillStyle="#ffc54a";x.textAlign="center";
 const t=(s,y,z)=>{x.font=`700 ${z}px Hind,sans-serif`;x.fillText(s,320,y,560)};t("सराय बख्श नवयुवक पूजा समिति",90,40);t("रायपुरा, सारण, बिहार",135,26);
-const end=()=>{x.fillStyle="#fff";t(d.name,620,44);t("सदस्य",675,30);x.fillStyle="#ffc54a";t(d.card_no,760,44);const a=document.createElement("a");a.href=c.toDataURL("image/png");a.download=d.card_no+".png";a.click()};
+const end=()=>{x.fillStyle="#fff";t(d.name,620,44);t("सदस्य",675,30);x.fillStyle="#ffc54a";t(d.card_no,760,44);const u=c.toDataURL("image/png");if(show){const v=new Image();v.src=u;v.alt="ID कार्ड";v.style.cssText="display:block;width:100%;max-width:300px;margin:10px auto";show.append(v)}else{const a=document.createElement("a");a.href=u;a.download=d.card_no+".png";a.click()}};
 if(d.photo){const im=new Image();im.onload=()=>{const k=Math.max(280/im.width,350/im.height),w=280/k,h=350/k;x.drawImage(im,(im.width-w)/2,(im.height-h)/2,w,h,180,190,280,350);end()};im.src=d.photo}else end()}
+/* auto logout */
+if(db){const KEY="smActive",LIMIT=3e5,mark=()=>{try{localStorage.setItem(KEY,Date.now())}catch(e){}};let last=Date.now(),busy=false;
+const touch=()=>{if(Date.now()-last<LIMIT){last=Date.now();mark()}};["pointerdown","keydown","scroll","input"].forEach(v=>addEventListener(v,touch,true));
+try{const t=+localStorage.getItem(KEY);if(t)last=t}catch(e){}
+const leave=async()=>{busy=true;const o=g("out");if(o&&o.onclick)await o.onclick();else await db.auth.signOut();alert("सुरक्षा के लिए आपको लॉगआउट कर दिया गया है।");location.reload()};
+let n=0;const check=async()=>{if(busy)return;const{data}=await db.auth.getSession();if(!data.session){last=Date.now();return}if(Date.now()-last>=LIMIT)return leave();if(++n%4===0){const r=await db.auth.getUser();if(r.error&&[401,403].includes(r.error.status)){busy=true;await db.auth.signOut({scope:"local"});location.reload()}}};
+db.auth.onAuthStateChange(ev=>{if(ev==="SIGNED_IN"&&Date.now()-last>=LIMIT&&!document.hidden){last=Date.now();mark()}});g("login")?.addEventListener("click",()=>{last=Date.now();mark()},true);
+setInterval(check,5000);setTimeout(check,1500)}
 /* admin */
-const box=H("div",`<h3>सदस्यता Requests</h3><div id="mtabs"></div><div id="mreq"></div>`);box.className="box";box.hidden=true;g("panel").insertBefore(box,g("anav"));g("anav").lastElementChild.addEventListener("click",()=>pull());
+const box=H("div",`<h3>सदस्यता Requests</h3><div id="mtabs"></div><div id="mreq"></div>`);box.className="box";box.hidden=true;g("panel").insertBefore(box,g("anav"));g("anav").addEventListener("click",()=>pull());
 let all=[],tab=0;const TB=["नया फ़ॉर्म","Pending List","Approved List","Rejected List"];
 const show=()=>{g("mtabs").replaceChildren(...TB.map((l,i)=>{const b=T("button",l);b.type="button";b.style.opacity=i===tab?1:.55;b.onclick=()=>{tab=i;show()};return b}));
 const day=Date.now()-864e5,L=all.filter(r=>tab===0?r.status==="Pending"&&new Date(r.created_at)>day:r.status===["","Pending","Approved","Rejected"][tab]);
-g("mreq").replaceChildren(...(L.length?L.map(r=>{const li=H("div"),im=new Image();if(/^data:image\//.test(r.photo))im.src=r.photo;li.append(im,T("p",`${r.name} | पिता: ${r.father} | उम्र: ${r.age} | मोबाइल: ${r.mobile} | WhatsApp: ${r.whatsapp} | पता: ${r.address}${r.card_no?" | ID: "+r.card_no:""}`));
-for(const[l,s]of[["Approve","Approved"],["Reject","Rejected"]]){const b=T("button",l);b.type="button";b.disabled=r.status===s;b.onclick=async()=>{if(!confirm(r.name+": "+l+"?"))return;const{error}=await db.rpc("decide_member",{i:r.id,s});if(error)alert("नहीं हो पाया: "+error.message);pull()};li.append(b)}
+g("mreq").replaceChildren(...(L.length?L.map(r=>{const li=H("div"),im=new Image();if(/^data:image\//.test(r.photo))im.src=r.photo;if(im.src)li.append(im);li.append(T("p",`${r.name} | पिता: ${r.father||"-"} | उम्र: ${r.age} | मोबाइल: ${r.mobile} | पता: ${r.address}${r.card_no?" | ID: "+r.card_no:""}`));
+for(const[l,s]of[["Approve","Approved"],["Reject","Rejected"]]){const b=T("button",l);b.type="button";b.disabled=r.status===s;b.onclick=async()=>{if(!confirm(r.name+": "+l+"?"))return;const{error}=await db.rpc("sm_decide",{i:r.id,s});if(error)alert("नहीं हो पाया: "+error.message);await pull();if(!error&&s==="Approved"){const n=all.find(x=>x.id===r.id);if(n&&n.card_no)card(n)}};li.append(b)}
 if(r.card_no){const b=T("button","ID कार्ड");b.type="button";b.onclick=()=>card(r);li.append(b)}return li}):[T("p","कोई फ़ॉर्म नहीं।")]))};
-async function pull(){const{data,error}=await db.from("memberships").select("*").order("id",{ascending:false});if(error){g("mtabs").replaceChildren();return g("mreq").textContent="आवेदन नहीं खुल सके। member2.sql चलाएँ। कारण: "+(error.code||"")+" "+error.message}all=data;show()}
+async function pull(){const{data,error}=await db.from("sm_forms").select("*").order("id",{ascending:false});if(error){g("mtabs").replaceChildren();return g("mreq").textContent="आवेदन नहीं खुल सके। member3.sql चलाएँ। कारण: "+(error.code||"")+" "+error.message}all=data;show()}
 if(db){db.auth.onAuthStateChange((e,s)=>setTimeout(()=>s&&pull()));db.auth.getSession().then(r=>r.data.session&&pull())}
 })();
 </script>
