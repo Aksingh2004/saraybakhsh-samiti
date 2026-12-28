@@ -3040,16 +3040,27 @@ header{border-color:color-mix(in srgb,var(--pa,#ffc54a) 45%,transparent)!importa
 .bell{top:0!important;padding-top:22px;line-height:0;filter:drop-shadow(0 3px 5px #0008)}.bell::before{content:"";position:absolute;top:0;left:50%;width:2px;height:24px;background:#e3b25c}.bell svg{width:28px;height:35px}
 #mf>p:first-child{text-align:center;line-height:1.75;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid #e3b25c55;text-wrap:balance}#mf>p:first-child b{display:block;font-size:1.5rem;color:var(--gold);margin-bottom:8px}
 #nsc li{display:none!important}#nsc li.on{display:block!important;animation:inR .7s ease}@keyframes inR{from{transform:translateX(100%);opacity:0}to{transform:none;opacity:1}}#nsc{overflow-x:hidden;margin-top:18px}#nsc ol{padding:0;margin:0;list-style:none}
+#nbar{display:none!important}#snb{padding:14px;margin:0}#snb[hidden]{display:none}.sn{max-width:560px;margin:auto;border:1px solid #e3b25c;border-radius:18px;background:linear-gradient(165deg,#4a1340,#2e0a2a);overflow:hidden;color:#ffeccb}
+.snh{padding:10px;text-align:center;font-weight:700;font-size:1.05rem;color:#2a0926;background:linear-gradient(90deg,#ffb02e,#ffd36b)}
+.snv{overflow:hidden;touch-action:pan-y;transition:height .4s}.snt{display:flex;align-items:flex-start;transition:transform .6s ease}.snt>div{flex:0 0 100%;min-width:0}.snt article{padding:12px 16px 8px;text-align:center}
+.snt small{display:inline-block;padding:2px 12px;border-radius:99px;background:#ffffff1c;color:#ffd36b;font-size:.75rem}.snt p{margin:8px 0 0;font-size:.95rem;line-height:1.65;white-space:pre-line;overflow-wrap:anywhere;max-height:8.3em;overflow-y:auto}.snt a{display:inline-block;margin:4px 0;padding:4px 14px;border:1px solid #7fd8ff;border-radius:99px;color:#9fe2ff;text-decoration:none;font-size:.85rem;white-space:normal}
+.snd{display:flex;justify-content:center;gap:6px;padding:4px}.snd[hidden]{display:none}.snd button{width:7px;height:7px;min-height:0;padding:0;border:0;border-radius:99px;background:#ffffff55}.snd button.on{width:20px;background:#ffd36b}
+.snf{margin:4px 14px 0;padding:8px 0 10px;border-top:1px solid #ffffff22;text-align:center;white-space:nowrap;font-size:clamp(.72rem,3.5vw,.95rem);font-weight:700;color:#ffd36b}
 </style>
 <script>
 (()=>{
 const g=id=>document.getElementById(id),H=(t,h)=>{const e=document.createElement(t);e.innerHTML=h||"";return e},T=(t,x)=>{const e=document.createElement(t);e.textContent=x;return e};
 const ar=document.querySelector(".arch2"),hd=ar.parentElement;[["left","8%"],["right","8%"]].forEach(([s,v])=>{const b=H("span",'<svg viewBox="0 0 24 30" width="26" height="33" fill="#ffc54a" aria-hidden="true"><path d="M11 0h2v6h-2zM12 5c-5 0-7 4-7 9v6l-3 4h20l-3-4v-6c0-5-2-9-7-9z"/><circle cx="12" cy="27" r="3"/></svg>');b.className="bell";b.style[s]=v;b.setAttribute("aria-hidden","true");hd.append(b)});
-const nb=g("nbar"),nbox=g("nbox");
-if(nb&&nbox){hd.after(nb);const ol=nbox.querySelector("ol"),sc=H("div");sc.id="nsc";ol.before(sc);sc.append(ol);const sig=T("p","— सराय बख्श नवयुवक पूजा समिति");sig.id="nsig";nbox.append(sig);
-let y=0,wait=0,hold=0,cur=0,age=0;const slide=k=>{const L=ol.querySelectorAll("li");if(!L.length)return;cur=k%L.length;L.forEach((li,j)=>li.classList.toggle("on",j===cur));y=0;wait=0;age=0;sc.scrollTop=0};new MutationObserver(()=>slide(0)).observe(ol,{childList:true});slide(0);
-setInterval(()=>{age++;const max=sc.scrollHeight-sc.clientHeight;if(age>=6&&!hold&&(max<2||sc.scrollTop>=max-1))slide(cur+1)},1000);sc.addEventListener("pointerdown",()=>hold=60);
-setInterval(()=>{const max=sc.scrollHeight-sc.clientHeight;if(max<2||matchMedia("(prefers-reduced-motion: reduce)").matches)return;if(hold){hold--;y=sc.scrollTop;return}if(y>=max){return}y+=.6;sc.scrollTop=y},60)}
+/* notice slider: draws its own card from site.notices */
+{const NAME="सराय बख्श नवयुवक पूजा समिति",sn=H("section",'<div class="sn"><div class="snh">📢 <span>समिति की सूचना</span></div><div class="snv"><div class="snt"></div></div><div class="snd"></div><div class="snf">'+NAME+'</div></div>');sn.id="snb";sn.hidden=true;hd.after(sn);
+const tr=sn.querySelector(".snt"),dots=sn.querySelector(".snd"),view=sn.querySelector(".snv");let cur=0,n=0,sig="",x0=null,age=0;
+const rich=(p,t)=>t.split(/(\*[^*\n]+\*|(?:https?:\/\/|www\.)[^\s*]+)/g).forEach(s=>{if(!s)return;if(/^(https?:\/\/|www\.)/.test(s)){const a=T("a",/techyatra/.test(s)?"वेबसाइट खोलें ↗":"लिंक खोलें ↗");a.href=s.startsWith("http")?s:"https://"+s;p.append(a)}else p.append(/^\*.+\*$/.test(s)?T("b",s.slice(1,-1)):s)});
+const go=k=>{if(!n)return;cur=(k+n)%n;age=0;tr.style.transform=`translateX(-${cur*100}%)`;[...dots.children].forEach((d,i)=>d.classList.toggle("on",i===cur));const s=tr.children[cur];view.style.height=s.firstChild.offsetHeight+"px"};
+const draw=()=>{const L=[...((typeof site!=="undefined"&&site.notices)||[])].reverse(),key=JSON.stringify(L);if(key===sig)return;sig=key;n=L.length;sn.hidden=!n;
+tr.replaceChildren(...L.map(o=>{const s=H("div"),c=H("article"),p=T("p","");const text=String(o.t).replace(new RegExp("\\s*[-–—]?\\s*\\*?"+NAME+"\\*?\\s*$"),"").trim();rich(p,text);c.append(T("small",new Date(o.d).toLocaleDateString("hi-IN",{day:"numeric",month:"long"})),p);s.append(c);return s}));
+dots.replaceChildren(...L.map((o,i)=>{const d=T("button","");d.type="button";d.setAttribute("aria-label","सूचना "+(i+1));d.onclick=()=>go(i);return d}));dots.hidden=n<2;go(0)};
+view.addEventListener("pointerdown",e=>x0=e.clientX);view.addEventListener("pointerup",e=>{if(x0!==null&&Math.abs(e.clientX-x0)>40)go(cur+(e.clientX<x0?1:-1));x0=null});
+setInterval(()=>{draw();if(n>1&&++age>=6)go(cur+1)},1000);draw()}
 const gal=g("gal");if(gal){const bg=()=>gal.querySelectorAll("figure").forEach(f=>{const i=f.querySelector("img");if(i)f.style.setProperty("--bgp",`url("${i.src}")`)});new MutationObserver(bg).observe(gal,{childList:true,subtree:true});bg()}
 const F=[["n","नाम"],["f","पिता का नाम (वैकल्पिक)"],["a","उम्र","number"],["m","मोबाइल / WhatsApp नंबर","tel"]];
 const R=["पिछले 6 महीने में समिति के कार्यों में सम्मिलित हुए हैं","कार्यक्रम में सहयोग किया है","सराय बख्श गाँव के निवासी हैं या समिति से जुड़े हुए हैं","नियम और अनुशासन का पालन करेंगे","हर कार्यक्रम में समय पर उपस्थित रहेंगे","समिति के फैसले को अंतिम मानेंगे","जानकारी बिना अनुमति बाहर नहीं देंगे","उम्र 18 वर्ष से कम होने पर अभिभावक की अनुमति ली है"];
@@ -3081,6 +3092,7 @@ const leave=async()=>{busy=true;const o=g("out");if(o&&o.onclick)await o.onclick
 let n=0;const check=async()=>{if(busy)return;const{data}=await db.auth.getSession();if(!data.session){last=Date.now();return}if(Date.now()-last>=LIMIT)return leave();if(++n%4===0){const r=await db.auth.getUser();if(r.error&&[401,403].includes(r.error.status)){busy=true;await db.auth.signOut({scope:"local"});location.reload()}}};
 db.auth.onAuthStateChange(ev=>{if(ev==="SIGNED_IN"&&Date.now()-last>=LIMIT&&!document.hidden){last=Date.now();mark()}});g("login")?.addEventListener("click",()=>{last=Date.now();mark()},true);
 setInterval(check,5000);setTimeout(check,1500)}
+const ver=T("p","वेबसाइट संस्करण 10");ver.style.cssText="text-align:center;font-size:.7rem;opacity:.5";document.querySelector("footer")?.append(ver);
 /* admin */
 const box=H("div",`<h3>सदस्यता Requests</h3><div id="mtabs"></div><div id="mreq"></div>`);box.className="box";box.hidden=true;g("panel").insertBefore(box,g("anav"));g("anav").addEventListener("click",()=>pull());
 let all=[],tab=0;const TB=["नया फ़ॉर्म","Pending List","Approved List","Rejected List"];
