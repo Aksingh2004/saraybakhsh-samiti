@@ -3238,18 +3238,14 @@ const c=setTimeout(()=>s.classList.remove("open"),7000);s.addEventListener("poin
 #admin #lhist li>span:first-child{flex:1 1 0!important}
 #admin #lhist button{width:auto;padding:4px 8px;margin:0;font-size:.72rem}</style>
 <style>
-.arch2{margin:8px 9px!important;width:calc(100% - 18px)!important;background:linear-gradient(#1c041999,#1c0419c4 45%,#1c0419e0)!important}
-@media print{body>#rep{border-top:0!important}#rep img{width:60px!important;height:60px!important}#rep h1{font-size:24px!important;margin:2px 0!important}#rep p{margin:3px 0!important}
-#rep h2{margin:10px 0 6px!important}#rep .sm,#rep .bx div{padding:7px!important}#rep th,#rep td{padding:3px 5px!important}
-#rep tr,#rep .ft{break-inside:avoid;page-break-inside:avoid}#rep h2{break-after:avoid}}
+.arch2{border:0!important;box-shadow:none!important;background:transparent!important}
+.arch2::before,.arch2::after,.arch2 .adots,.bell,header::after{display:none!important}
+#bg2{z-index:-1!important}#bg2::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#2a092699,#2a0926b3 50%,#2a0926e0)}
+#bg2 img{transform:translateZ(0);backface-visibility:hidden}
+@media print{body>#rep{border-top:0!important}#rep .ft{break-inside:avoid;page-break-inside:avoid}#rep tr{break-inside:avoid}}
 </style>
 <script>
-{/* बॉर्डर पूरा स्क्रीन में */
-const a=document.querySelector(".arch2"),bar=document.querySelector(".top");
-if(a){const fit=()=>{a.style.setProperty("zoom","1","important");const k=(innerHeight-(bar?bar.offsetHeight:0))/(a.offsetHeight+22);a.style.setProperty("zoom",String(Math.max(.65,Math.min(1,k))),"important")};
-let w=innerWidth;addEventListener("load",()=>setTimeout(fit,300));addEventListener("resize",()=>{if(w!==innerWidth){w=innerWidth;fit()}});setTimeout(fit,1200)}
-/* सूचना: बाहर टैप या स्क्रॉल करने पर बंद */
-const hide=e=>{const n=document.getElementById("nsheet");if(n&&!e.target.closest?.("#nsheet,#nfab"))n.classList.remove("open")};
+{const hide=e=>{const n=document.getElementById("nsheet");if(n&&!e.target.closest?.("#nsheet,#nfab"))n.classList.remove("open")};
 for(const t of["pointerdown","touchmove","wheel"])document.addEventListener(t,hide,{passive:true,capture:true})}
 </script>
 </body></html>
