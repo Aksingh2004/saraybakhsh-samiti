@@ -2565,7 +2565,7 @@ const base=admin;admin=async function(){await base();
 $("who").textContent="👤 Login: "+((await db.auth.getUser()).data.user?.email||"").split("@")[0];
 try{const [d,x]=await fetchAll(),t=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Kolkata"}),D=d.filter(r=>day(r)===t),X=x.filter(r=>day(r)===t);$("today").textContent=`आज: नकद ${rs(sum(D.filter(r=>r.method==="cash")))} · ऑनलाइन ${rs(sum(D.filter(r=>r.method==="online")))} · खर्च ${rs(sum(X))} · बाकी ${rs(sum(D)-sum(X))}`}catch(e){}
 $("uid").value=site.upi||CFG.upiId;$("unm").value=site.upiName||CFG.upiName;
-[...$("ap").children].forEach((im,i)=>{if(site.deleted.includes(i)){im.remove();return}const w=el("div"),b=el("button","Delete");b.onclick=()=>{if(confirm("यह फोटो website से हटाएँ?")){site.deleted.push(i);save()}};im.before(w);w.append(im,el("br"),b)});
+[...$("ap").children].forEach((im,i)=>{if(im.tagName!=="IMG")return;if(site.deleted.includes(i)){im.remove();return}const w=el("div"),b=el("button","Delete");b.onclick=()=>{if(confirm("यह फोटो website से हटाएँ?")){site.deleted.push(i);save()}};im.before(w);w.append(im,el("br"),b)});
 $("nul").replaceChildren(...site.notices.map((n,i)=>{const li=row(n.t,""),e=el("button","Edit"),r=el("button","Delete");e.onclick=()=>{const t=prompt("सूचना बदलें",n.t);if(t){n.t=t;save()}};r.onclick=()=>{if(confirm("सूचना हटाएँ?")){site.notices.splice(i,1);save()}};li.append(e,r);return li}));
 const {data,error}=await db.from("id_cards").select("*");if(error){$("ml").textContent="पहले नया SQL चलाएँ।";return}
 $("ml").replaceChildren(...M.map(m=>{const c=data.find(k=>k.name===m[0]),li=row((c?"✅ ":"❌ ")+m[0],c?c.card_no:"कार्ड नहीं मिला"),b=el("button",c?"हटाएँ":"नंबर दर्ज करें");b.onclick=async()=>{if(c){if(confirm("कार्ड रद्द करें?"))await run(db.from("id_cards").delete().eq("card_no",c.card_no))}else{const no=prompt("कार्ड पर छपा नंबर (SBNPS-27-...)");if(!no)return;await run(db.from("id_cards").insert({card_no:no.trim().toUpperCase(),name:m[0],role:m[2]||"सदस्य"}))}admin()};li.append(b);return li}))}}
@@ -3250,9 +3250,9 @@ for(const t of["pointerdown","touchmove","wheel"])document.addEventListener(t,hi
 </script>
 <style>
 html.ld #nsheet,html.ld #nfab{visibility:hidden!important}html.ld.noj::after{content:none}
-#panel.busy{display:none!important}#login.wait{display:block!important}
-#al{text-align:center;margin:10px 0;font-weight:700;color:#ff9a1f}#al[hidden]{display:none}
-#al::before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:al .8s linear infinite}@keyframes al{to{transform:rotate(360deg)}}
+#admin #login{margin:12px auto!important}#panel.busy{display:none!important}#login.wait{display:block!important}
+#admload{text-align:center;margin:10px 0;font-weight:700;color:#ff9a1f}#admload[hidden]{display:none}
+#admload::before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:al .8s linear infinite}@keyframes al{to{transform:rotate(360deg)}}
 /* एडमिन पैनल छोटा और साफ़ */
 #admin #panel .box{padding:10px 12px!important;margin:8px auto!important}
 #admin #panel h3{font-size:.98rem!important;margin:2px 0 6px!important}
@@ -3263,7 +3263,7 @@ html.ld #nsheet,html.ld #nfab{visibility:hidden!important}html.ld.noj::after{con
 #admin #panel li{padding:5px 2px!important;margin:0!important;font-size:.82rem!important;line-height:1.35}
 </style>
 <script>
-if(typeof admin==="function"&&db){const real=admin,g=i=>document.getElementById(i),P=g("panel"),L=g("login"),B=g("in"),al=document.createElement("p");al.id="al";al.hidden=true;al.textContent="लोड हो रहा है…";L.after(al);
+if(typeof admin==="function"&&db){const real=admin,g=i=>document.getElementById(i),P=g("panel"),L=g("login"),B=g("in"),al=document.createElement("p");al.id="admload";al.hidden=true;al.textContent="लोड हो रहा है…";L.after(al);
 let run9,again=false,ready=false;const done=()=>{P.classList.remove("busy");L.classList.remove("wait");al.hidden=true};
 admin=function(){if(run9){again=true;return run9}if(!ready){P.classList.add("busy");al.hidden=false}const t=setTimeout(done,10000);
 return run9=(async()=>{try{do{again=false;await real()}while(again);await new Promise(r=>setTimeout(r,350));ready=true}finally{clearTimeout(t);done();run9=null}})()};
