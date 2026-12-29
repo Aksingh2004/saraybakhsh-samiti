@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="index,follow,noimageindex"><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#2a0926"><style>html,body{overscroll-behavior-y:contain}</style><title>सराय बख्श नवयुवक पूजा समिति | Saray Bakhsh Puja Samiti, Raipura, Saran</title>
+<meta name="robots" content="index,follow,noimageindex"><title>सराय बख्श नवयुवक पूजा समिति | Saray Bakhsh Puja Samiti, Raipura, Saran</title>
 <meta name="description" content="सराय बख्श नवयुवक पूजा समिति (Saray Bakhsh Navyuvak Puja Samiti), रायपुरा, सारण, बिहार। हिन्दू त्योहार, समिति सदस्य और पूजा गैलरी।"><link rel="canonical" href="https://saraybakhshnavyuvakpujasamiti.techyatra.online/"><meta property="og:title" content="सराय बख्श नवयुवक पूजा समिति"><meta property="og:description" content="सराय बख्श नवयुवक पूजा समिति (Saray Bakhsh Navyuvak Puja Samiti), रायपुरा, सारण, बिहार। हिन्दू त्योहार, समिति सदस्य और पूजा गैलरी।"><meta property="og:url" content="https://saraybakhshnavyuvakpujasamiti.techyatra.online/">
 <link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Hind:wght@400;600&display=swap" rel="stylesheet">
 <style>html.ld body{visibility:hidden}html.ld.noj::after{content:none!important}html.ld{background:#2a0926}html.ld::after{content:"॥ जय माता दी ॥";position:fixed;inset:0;display:grid;place-items:center;color:#ffc54a;font-size:1.4rem}</style><script>document.documentElement.classList.add("ld");if(location.hash==="#admin")document.documentElement.classList.add("noj");setTimeout(()=>document.documentElement.classList.remove("ld"),15000)</script><link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3291,4 +3291,13 @@ if(!P.hidden)admin()}
 #admload[hidden]{display:none}#admload::before{display:none!important}
 #admload i{width:46px;height:46px;border-radius:50%;border:4px solid #6b1d5222;border-top-color:#ff9a1f;border-bottom-color:#6b1d52;animation:al .9s cubic-bezier(.5,.15,.5,.85) infinite}
 </style>
+<script>
+/* एडमिन: राशि वाला UPI QR */
+{const u=document.getElementById("uid");if(u&&typeof qrcode==="function"){const d=document.createElement("div");
+d.innerHTML='<h3 style="margin-top:14px!important">राशि वाला QR</h3><input id="qam" type="number" inputmode="decimal" min="1" max="100000" placeholder="राशि (₹) लिखें"><div style="text-align:center"><img id="qimg" alt="UPI QR" hidden style="width:220px;max-width:100%"><p id="qtx" style="font-weight:700"></p></div>';
+u.closest(".box").append(d);const a=d.querySelector("#qam"),im=d.querySelector("#qimg"),tx=d.querySelector("#qtx");
+const draw=()=>{const v=Number(a.value),id=site.upi||CFG.upiId,nm=site.upiName||CFG.upiName;if(!(v>=1&&v<=100000)||!id){im.hidden=true;tx.textContent="";return}
+const q=qrcode(0,"M");q.addData(`upi://pay?pa=${id}&pn=${encodeURIComponent(nm)}&am=${v.toFixed(2)}&cu=INR`);q.make();im.src=q.createDataURL(8,16);im.hidden=false;tx.textContent="₹"+v.toLocaleString("en-IN")+" • "+nm+" • "+id};
+a.oninput=draw}}
+</script>
 </body></html>
