@@ -3300,4 +3300,16 @@ const draw=()=>{const v=Number(a.value),id=site.upi||CFG.upiId,nm=site.upiName||
 const q=qrcode(0,"M");q.addData(`upi://pay?pa=${id}&pn=${encodeURIComponent(nm)}&am=${v.toFixed(2)}&cu=INR`);q.make();im.src=q.createDataURL(8,16);im.hidden=false;tx.textContent="₹"+v.toLocaleString("en-IN")+" • "+nm+" • "+id};
 a.oninput=draw}}
 </script>
+<script>
+/* सहयोग: राशि के हिसाब से QR और UPI ऐप लिंक */
+{const P=document.getElementById("upi"),da=document.getElementById("da");if(P&&da&&typeof qrcode==="function"){
+const q1=document.createElement("input");q1.id="qa2";q1.type="number";q1.min="1";q1.max="100000";q1.inputMode="decimal";P.before(q1);
+const draw=()=>{const im=P.querySelector("img"),a=P.querySelector('a[href^="upi:"]'),en=document.getElementById("lang")?.textContent.trim()!=="English";
+q1.placeholder=en?"Enter amount (₹) for QR":"राशि (₹) लिखें, QR बन जाएगा";if(!im)return;
+const id=site.upi||CFG.upiId,nm=site.upiName||CFG.upiName,v=Number(q1.value);
+const link=`upi://pay?pa=${id}&pn=${encodeURIComponent(nm)}${v>=1&&v<=100000?"&am="+v.toFixed(2):""}&cu=INR`;
+const q=qrcode(0,"M");q.addData(link);q.make();im.src=q.createDataURL(8,16);if(a)a.href=link};
+q1.oninput=()=>{da.value=q1.value;draw()};da.addEventListener("input",()=>{q1.value=da.value;draw()});
+new MutationObserver(draw).observe(P,{childList:true});document.getElementById("lang")?.addEventListener("click",()=>setTimeout(draw,100));draw()}}
+</script>
 </body></html>
