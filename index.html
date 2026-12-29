@@ -3,7 +3,7 @@
 <meta name="robots" content="index,follow,noimageindex"><title>सराय बख्श नवयुवक पूजा समिति | Saray Bakhsh Puja Samiti, Raipura, Saran</title>
 <meta name="description" content="सराय बख्श नवयुवक पूजा समिति (Saray Bakhsh Navyuvak Puja Samiti), रायपुरा, सारण, बिहार। हिन्दू त्योहार, समिति सदस्य और पूजा गैलरी।"><link rel="canonical" href="https://saraybakhshnavyuvakpujasamiti.techyatra.online/"><meta property="og:title" content="सराय बख्श नवयुवक पूजा समिति"><meta property="og:description" content="सराय बख्श नवयुवक पूजा समिति (Saray Bakhsh Navyuvak Puja Samiti), रायपुरा, सारण, बिहार। हिन्दू त्योहार, समिति सदस्य और पूजा गैलरी।"><meta property="og:url" content="https://saraybakhshnavyuvakpujasamiti.techyatra.online/">
 <link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Hind:wght@400;600&display=swap" rel="stylesheet">
-<style>html.ld body{visibility:hidden}html.ld{background:#2a0926}html.ld::after{content:"॥ जय माता दी ॥";position:fixed;inset:0;display:grid;place-items:center;color:#ffc54a;font-size:1.4rem}</style><script>document.documentElement.classList.add("ld");setTimeout(()=>document.documentElement.classList.remove("ld"),4000)</script><link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>html.ld body{visibility:hidden}html.ld{background:#2a0926}html.ld::after{content:"॥ जय माता दी ॥";position:fixed;inset:0;display:grid;place-items:center;color:#ffc54a;font-size:1.4rem}</style><script>document.documentElement.classList.add("ld");setTimeout(()=>document.documentElement.classList.remove("ld"),15000)</script><link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
 :root{color-scheme:dark;--bg:#2a0926;--card:#43123a;--ink:#fff3dd;--or:#ff7a00;--gold:#ffc54a;--red:#ffb13b;--line:#7a3a5e}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
@@ -3225,7 +3225,7 @@ header{position:relative}header::before{display:none!important}
 .arch2{margin:0!important;width:100%!important;box-sizing:border-box;zoom:1!important;background:linear-gradient(#2a092673,#2a0926a6 45%,#2a0926c7)!important;text-shadow:0 1px 6px #000,0 0 2px #000}
 </style>
 <script>
-{const show=()=>setTimeout(()=>document.documentElement.classList.remove("ld"),700);document.readyState==="loading"?addEventListener("DOMContentLoaded",show):show()}
+{const show=()=>Promise.race([document.fonts?.ready,new Promise(r=>setTimeout(r,2000))]).then(()=>setTimeout(()=>document.documentElement.classList.remove("ld"),900));document.readyState==="loading"?addEventListener("DOMContentLoaded",show):show()}
 {let tries=0;const t=setInterval(()=>{const s=document.getElementById("nsheet");if(!s||++tries>20)return clearInterval(t);
 if(!(site.notices||[]).length)return;clearInterval(t);s.classList.add("open");
 const c=setTimeout(()=>s.classList.remove("open"),7000);s.addEventListener("pointerdown",()=>clearTimeout(c),{once:true})},500)}
@@ -3247,5 +3247,14 @@ const c=setTimeout(()=>s.classList.remove("open"),7000);s.addEventListener("poin
 <script>
 {const hide=e=>{const n=document.getElementById("nsheet");if(n&&!e.target.closest?.("#nsheet,#nfab"))n.classList.remove("open")};
 for(const t of["pointerdown","touchmove","wheel"])document.addEventListener(t,hide,{passive:true,capture:true})}
+</script>
+<style>#panel.busy{visibility:hidden;height:60vh;overflow:hidden}#panel.busy::before{content:"एडमिन पैनल लोड हो रहा है…";visibility:visible;position:fixed;top:45%;left:0;right:0;text-align:center;font-weight:700;color:#ff9a1f}</style>
+<script>
+/* एडमिन पैनल: सब तैयार होने के बाद एक साथ दिखे, दोहरी लोडिंग न हो */
+if(typeof admin==="function"&&db){const real=admin,P=document.getElementById("panel");let run9,again=false,ready=false;
+admin=function(){if(run9){again=true;return run9}if(!ready)P.classList.add("busy");const t=setTimeout(()=>P.classList.remove("busy"),10000);
+return run9=(async()=>{try{do{again=false;await real()}while(again);await new Promise(r=>setTimeout(r,350));ready=true}finally{clearTimeout(t);P.classList.remove("busy");run9=null}})()};
+db.auth.onAuthStateChange(e=>{if(e==="SIGNED_OUT")ready=false});
+if(!P.hidden)admin()}
 </script>
 </body></html>
