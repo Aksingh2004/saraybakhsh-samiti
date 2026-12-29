@@ -3,7 +3,7 @@
 <meta name="robots" content="index,follow,noimageindex"><title>सराय बख्श नवयुवक पूजा समिति | Saray Bakhsh Puja Samiti, Raipura, Saran</title>
 <meta name="description" content="सराय बख्श नवयुवक पूजा समिति (Saray Bakhsh Navyuvak Puja Samiti), रायपुरा, सारण, बिहार। हिन्दू त्योहार, समिति सदस्य और पूजा गैलरी।"><link rel="canonical" href="https://saraybakhshnavyuvakpujasamiti.techyatra.online/"><meta property="og:title" content="सराय बख्श नवयुवक पूजा समिति"><meta property="og:description" content="सराय बख्श नवयुवक पूजा समिति (Saray Bakhsh Navyuvak Puja Samiti), रायपुरा, सारण, बिहार। हिन्दू त्योहार, समिति सदस्य और पूजा गैलरी।"><meta property="og:url" content="https://saraybakhshnavyuvakpujasamiti.techyatra.online/">
 <link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Hind:wght@400;600&display=swap" rel="stylesheet">
-<style>html.ld body{visibility:hidden}html.ld{background:#2a0926}html.ld::after{content:"॥ जय माता दी ॥";position:fixed;inset:0;display:grid;place-items:center;color:#ffc54a;font-size:1.4rem}</style><script>document.documentElement.classList.add("ld");if(location.hash==="#admin")document.documentElement.classList.add("noj");setTimeout(()=>document.documentElement.classList.remove("ld"),15000)</script><link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>html.ld body{visibility:hidden}html.ld.noj::after{content:none!important}html.ld{background:#2a0926}html.ld::after{content:"॥ जय माता दी ॥";position:fixed;inset:0;display:grid;place-items:center;color:#ffc54a;font-size:1.4rem}</style><script>document.documentElement.classList.add("ld");if(location.hash==="#admin")document.documentElement.classList.add("noj");setTimeout(()=>document.documentElement.classList.remove("ld"),15000)</script><link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
 :root{color-scheme:dark;--bg:#2a0926;--card:#43123a;--ink:#fff3dd;--or:#ff7a00;--gold:#ffc54a;--red:#ffb13b;--line:#7a3a5e}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
@@ -2544,7 +2544,7 @@ try{if(list[0])setTimeout(()=>localStorage.setItem("seen",list[0].d),4000)}catch
 const off=i=>site.hidden.includes(i)||site.deleted.includes(i);[...$("gal").children].forEach((f,i)=>f.hidden=off(i));[0,1,2,3,5].forEach((g,k)=>slides[k].style.display=off(g)?"none":"");callShow();upi()};
 if(db){
 $("in").onclick=async()=>{let v=$("em").value.trim().toLowerCase(),p=$("pw").value;if(!v||!p){alert("ID और पासवर्ड दोनों भरें।");return}if(!v.includes("@"))v+="@saraybakhsh.example";
-const {error}=await db.auth.signInWithPassword({email:v,password:p});if(error){alert(/invalid/i.test(error.message)?"❌ ID या पासवर्ड गलत है। ID जैसे: admin1":"Login नहीं हुआ: "+error.message);return}location.hash="admin";location.reload()};
+const {error}=await db.auth.signInWithPassword({email:v,password:p});if(error){alert(/invalid/i.test(error.message)?"❌ ID या पासवर्ड गलत है। ID जैसे: admin1":"Login नहीं हुआ: "+error.message);return}history.replaceState(null,"","#admin");$("pw").value="";$("login").hidden=true;$("panel").hidden=false;if(typeof pending==="function")pending();admin();if(typeof load==="function")load()};
 const P=$("panel"),bar=H("div",'<b id="who"></b><p id="today"></p>',null,"box");P.prepend(bar);bar.prepend($("out"));$("out").style.float="right";$("out").textContent="Logout";
 bar.after($("p1").parentElement,$("nid").parentElement);$("sn").hidden=true;
 const flt=H("div",'<h3>तारीख से हिसाब</h3><input type="date" id="from"><input type="date" id="to"><button id="go">दिखाएँ</button> <button id="fp">PDF / Print</button><div id="fr"></div>',P,"box");
@@ -3225,7 +3225,7 @@ header{position:relative}header::before{display:none!important}
 .arch2{margin:0!important;width:100%!important;box-sizing:border-box;zoom:1!important;background:linear-gradient(#2a092673,#2a0926a6 45%,#2a0926c7)!important;text-shadow:0 1px 6px #000,0 0 2px #000}
 </style>
 <script>
-{const show=()=>Promise.race([document.fonts?.ready,new Promise(r=>setTimeout(r,2000))]).then(()=>setTimeout(()=>document.documentElement.classList.remove("ld"),900));document.readyState==="loading"?addEventListener("DOMContentLoaded",show):show()}
+{const show=()=>Promise.race([document.fonts?.ready,new Promise(r=>setTimeout(r,600))]).then(()=>setTimeout(()=>document.documentElement.classList.remove("ld"),150));document.readyState==="loading"?addEventListener("DOMContentLoaded",show):show()}
 {let tries=0;const t=setInterval(()=>{const s=document.getElementById("nsheet");if(document.documentElement.classList.contains("ld"))return;if(!s||++tries>20)return clearInterval(t);
 if(!(site.notices||[]).length)return;clearInterval(t);s.classList.add("open");
 const c=setTimeout(()=>s.classList.remove("open"),7000);s.addEventListener("pointerdown",()=>clearTimeout(c),{once:true})},500)}
@@ -3263,12 +3263,32 @@ html.ld #nsheet,html.ld #nfab{visibility:hidden!important}html.ld.noj::after{con
 #admin #panel li{padding:5px 2px!important;margin:0!important;font-size:.82rem!important;line-height:1.35}
 </style>
 <script>
-if(typeof admin==="function"&&db){const real=admin,g=i=>document.getElementById(i),P=g("panel"),L=g("login"),B=g("in"),al=document.createElement("p");al.id="admload";al.hidden=true;al.textContent="लोड हो रहा है…";L.after(al);
-let run9,again=false,ready=false;const done=()=>{P.classList.remove("busy");L.classList.remove("wait");al.hidden=true};
+if(typeof admin==="function"&&db){const real=admin,g=i=>document.getElementById(i),P=g("panel"),L=g("login"),B=g("in"),al=document.createElement("p");al.id="admload";al.hidden=true;al.innerHTML="<i></i>Loading…";L.after(al);
+let run9,again=false,ready=false,C=null,warm=false;const RF=window.fetch.bind(window),seen=new Map();
+let old=[];try{old=JSON.parse(localStorage.getItem("aq")||"[]")}catch(e){}
+const get=(k,u,o)=>{let p=C.get(k);if(!p){p=RF(u,o);C.set(k,p);p.catch(()=>C&&C.delete(k))}return p};
+window.fetch=(u,o={})=>{const url=String(u.url||u),m=(o.method||u.method||"GET").toUpperCase();if(!C||!url.includes("/rest/v1/"))return RF(u,o);
+if(m!=="GET"){if(!url.includes("/rpc/"))C.clear();return RF(u,o)}
+const h=new Headers(o.headers),ac=h.get("accept")||"",k=url+"|"+ac,p=get(k,u,o);seen.set(k,[url,ac]);
+if(!warm){warm=true;for(const[u2,a2]of old){const h2=new Headers(h);a2?h2.set("accept",a2):h2.delete("accept");get(u2+"|"+a2,u2,{method:"GET",headers:h2}).catch(()=>{})}}
+return p.then(r=>r.clone())};
+const done=()=>{P.classList.remove("busy");L.classList.remove("wait");al.hidden=true};
 admin=function(){if(run9){again=true;return run9}if(!ready){P.classList.add("busy");al.hidden=false}const t=setTimeout(done,10000);
-return run9=(async()=>{try{do{again=false;await real()}while(again);await new Promise(r=>setTimeout(r,350));ready=true}finally{clearTimeout(t);done();run9=null}})()};
+C=new Map();warm=false;seen.clear();return run9=(async()=>{try{do{again=false;await real()}while(again);ready=true}finally{clearTimeout(t);done();run9=null;C=null;if(seen.size){old=[...seen.values()].slice(0,30);try{localStorage.setItem("aq",JSON.stringify(old))}catch(e){}}}})()};
 const go=B.onclick;B.onclick=async e=>{L.classList.add("wait");al.hidden=false;try{await go.call(B,e)}finally{const{data}=await db.auth.getSession();if(!data.session||(!run9&&ready))done()}};
 db.auth.onAuthStateChange(e=>{if(e==="SIGNED_OUT"){ready=false;done()}});
+const O=g("out"),off=O&&O.onclick;if(off)O.onclick=async e=>{await off.call(O,e);location.reload()};
 if(!P.hidden)admin()}
 </script>
+<style>
+/* सूचना: एक बॉर्डर, हल्का एनिमेशन */
+#nsheet{border:0!important;padding:0!important;background:transparent!important;box-shadow:none!important;overscroll-behavior:contain}
+#nsheet>*{margin:0!important;border:1.5px solid #ffc54a!important;border-radius:16px!important;box-shadow:0 8px 24px #0007!important;outline:0!important;overflow:hidden;animation:none!important;transition:none!important}
+#nsheet>*::before,#nsheet>*::after{display:none!important}
+#nsheet.open{animation:nsin .3s ease-out}@keyframes nsin{from{opacity:0;transform:translate3d(0,24px,0)}to{opacity:1;transform:none}}
+/* लोडिंग */
+#admload{display:flex;flex-direction:column;align-items:center;gap:10px;margin:18px 0!important;color:#6b1d52!important;letter-spacing:1px}
+#admload[hidden]{display:none}#admload::before{display:none!important}
+#admload i{width:46px;height:46px;border-radius:50%;border:4px solid #6b1d5222;border-top-color:#ff9a1f;border-bottom-color:#6b1d52;animation:al .9s cubic-bezier(.5,.15,.5,.85) infinite}
+</style>
 </body></html>
