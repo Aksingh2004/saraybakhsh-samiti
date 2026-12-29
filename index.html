@@ -2835,7 +2835,7 @@ const HW="शून्य एक दो तीन चार पाँच छह 
 const words=n=>{n=Math.floor(n);let o=[];for(const [v,w] of [[1e7,"करोड़"],[1e5,"लाख"],[1e3,"हज़ार"],[100,"सौ"]]){if(n>=v){o.push(words(Math.floor(n/v))+" "+w);n%=v}}if(n||!o.length)o.push(HW[n]);return o.join(" ")};
 function receipt(r,wait){const c=el("canvas");c.width=1600;c.height=900;const x=c.getContext("2d"),M1="#7a0f1f";x.fillStyle="#fffaf0";x.fillRect(0,0,1600,900);x.strokeStyle="#d9a441";x.lineWidth=5;x.strokeRect(20,20,1560,860);x.lineWidth=2;x.strokeRect(34,34,1532,832);
 const t=(v,X,y,z,col=M1,al="left",w=1400)=>{x.fillStyle=col;x.font=`700 ${z}px 'Tiro Devanagari Hindi',Hind,serif`;x.textAlign=al;x.fillText(v,X,y,w)};const lg=document.querySelector(".halo img");if(lg.complete){x.save();x.beginPath();x.arc(150,128,82,0,7);x.clip();x.drawImage(lg,68,46,164,164);x.restore()}
-t("सराय बख्श नवयुवक पूजा समिति",870,130,78,M1,"center",1200);t("रायपुरा, सारण, बिहार  |  आस्था हमारी पहचान, एकता हमारी शक्ति",870,205,32,M1,"center");t("सहयोग रसीद",800,315,60,M1,"center");x.strokeRect(520,245,560,100);
+t("सराय बख्श नवयुवक पूजा समिति",870,130,78,M1,"center",1200);t("रायपुरा, सारण, बिहार  |  आस्था हमारी पहचान, एकता हमारी शक्ति",870,205,32,M1,"center");t("सहयोग रसीद",800,315,60,M1,"center");x.strokeRect(420,245,760,100);
 const f=(l,v,X,y,w)=>{t(l,X,y,32);const lw=x.measureText(l).width+18;t(v,X+lw,y,34,"#222","left",w-lw);x.fillStyle="#d9a441";x.fillRect(X+lw,y+14,w-lw,2)};
 f("रसीद नं०:",wait?"जाँच के बाद":no3(r.id),90,420,680);f("दिनांक:",dt(r.created_at||Date.now()),830,420,680);f("नाम:",r.name,90,490,680);f("मोबाइल नं०:",r.mobile||"-",830,490,680);f("राशि ₹:",Number(r.amount).toLocaleString("en-IN"),90,560,680);f("शब्दों में:",words(r.amount)+" रुपये मात्र",830,560,680);
 f("भुगतान का तरीका:",r.method==="cash"?"नकद":"ऑनलाइन (UPI)",90,630,680);f("UTR:",r.utr||"-",830,630,680);f("पाने वाले:","कोषाध्यक्ष, जैनेंद्र कु॰ सिंह",90,700,680);f("जारी करने वाले:","पूजा समिति",830,700,680);
@@ -3005,7 +3005,7 @@ let live=false;const begin=async()=>{const {data:s}=await db.auth.getSession();i
 if(data===false){alert("इस ID से कोई और पहले से लॉगिन है। पहले वहाँ से लॉगआउट करें (या 5 मिनट बाद कोशिश करें)।");await db.auth.signOut({scope:"local"});location.reload();return}live=true;setInterval(async()=>{await db.rpc("ping_session",{t:tok})},60000)};
 db.auth.onAuthStateChange(ev=>{if(ev==="INITIAL_SESSION"||ev==="SIGNED_IN")setTimeout(begin,0)});
 const out0=$("out").onclick;$("out").onclick=async()=>{await db.rpc("end_session",{t:tok});await out0()};
-const sbox=$("sp").closest(".box"),hist=el("ul"),sbtn=B("हस्ताक्षर की फोटो सेव करें",null),sf=el("input");sf.type="file";sf.accept="image/*";sbox.append(H1("अध्यक्ष के हस्ताक्षर (सिर्फ़ एडमिन देख सकते हैं)"),sf,sbtn,H1("लॉगिन इतिहास"),hist);
+const sbox=$("sp").closest(".box"),hist=el("ul"),sbtn=B("हस्ताक्षर की फोटो सेव करें",null),sf=el("input");sf.type="file";sf.accept="image/*";sbox.append(H1("अध्यक्ष के हस्ताक्षर (सिर्फ़ एडमिन देख सकते हैं)"),sf,sbtn,H1("लॉगिन इतिहास"),hist);hist.id="lhist";
 let sig=null;const loadSig=async()=>{const {data}=await db.from("secret").select("v").eq("k","sign").maybeSingle();sig=data?await load1(data.v):null};
 sbtn.onclick=async()=>{const file=sf.files[0];if(!file)return;const im=await load1(URL.createObjectURL(file)),c=el("canvas"),k=Math.min(1,600/im.width);c.width=im.width*k;c.height=im.height*k;const x=c.getContext("2d");x.drawImage(im,0,0,c.width,c.height);const d=x.getImageData(0,0,c.width,c.height),p=d.data;for(let i=0;i<p.length;i+=4){const g=(p[i]+p[i+1]+p[i+2])/3;p[i+3]=g>165?0:Math.min(255,(165-g)*4)}x.putImageData(d,0,0);const {error}=await db.from("secret").upsert({k:"sign",v:c.toDataURL()});alert(error?"सेव नहीं हुआ: "+error.message:"हस्ताक्षर सेव हो गए।");loadSig()};
 /* ID कार्ड */
@@ -3222,12 +3222,19 @@ addEventListener("error",e=>{if(e.target.closest?.("#bg2"))e.target.style.displa
 header{position:relative}header::before{display:none!important}
 #bg2{position:absolute;inset:0;overflow:hidden}
 #bg2 img{z-index:0!important}#bg2 img.on{opacity:.85!important}
-.arch2{margin:14px 30px!important;zoom:1!important;background:linear-gradient(#2a092633,#2a09268c 45%,#2a0926a6)!important;text-shadow:0 1px 6px #000,0 0 2px #000}
+.arch2{margin:0!important;width:100%!important;box-sizing:border-box;zoom:1!important;background:linear-gradient(#2a092673,#2a0926a6 45%,#2a0926c7)!important;text-shadow:0 1px 6px #000,0 0 2px #000}
 </style>
 <script>
-document.documentElement.classList.remove("ld");
+{const show=()=>setTimeout(()=>document.documentElement.classList.remove("ld"),700);document.readyState==="loading"?addEventListener("DOMContentLoaded",show):show()}
 {let tries=0;const t=setInterval(()=>{const s=document.getElementById("nsheet");if(!s||++tries>20)return clearInterval(t);
 if(!(site.notices||[]).length)return;clearInterval(t);s.classList.add("open");
 const c=setTimeout(()=>s.classList.remove("open"),7000);s.addEventListener("pointerdown",()=>clearTimeout(c),{once:true})},500)}
 </script>
+<style>header{padding-left:0!important;padding-right:0!important}header>div:has(.arch2){max-width:none!important;padding-left:0!important;padding-right:0!important}
+#nfab:not([hidden]) svg{animation:ring 1.6s ease-in-out infinite;transform-origin:50% 10%}
+@keyframes ring{0%,50%,100%{transform:rotate(0)}10%,30%{transform:rotate(22deg)}20%,40%{transform:rotate(-22deg)}}
+#lhist{max-height:260px;overflow-y:auto}
+#admin #lhist li{font-size:.72rem!important;line-height:1.4;padding:6px 8px!important;margin:4px 0!important}
+#admin #lhist li>span:first-child{flex:1 1 0!important}
+#admin #lhist button{width:auto;padding:4px 8px;margin:0;font-size:.72rem}</style>
 </body></html>
