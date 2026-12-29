@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "online.techyatra.saraybakhshnavyuvakpujasamiti.twa",
+    "sha256_cert_fingerprints": ["33:D8:94:77:75:7B:77:EF:84:DE:74:6A:64:1C:C7:65:F1:7D:A7:3F:1B:31:67:5B:26:89:E1:53:EA:27:7B:4A"]
+  }
+}]
