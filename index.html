@@ -2748,7 +2748,8 @@ raw.split(/(\*[^*\n]+\*|(?:https?:\/\/|www\.)[^\s*]+)/g).forEach(part=>{if(!part
 const ap7=apply;apply=function(){ap7();pretty()};pretty();
 </script><style>
 .ttl{font-size:clamp(.84rem,4.1vw,1.15rem)!important;white-space:nowrap;line-height:1.35}.ttl small{font-size:.68rem!important}.top{gap:8px!important;padding:8px 10px!important}.top>img{width:40px!important;height:40px!important}
-#slides{display:none}#bg2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.8s;z-index:-2}#bg2 img.on{opacity:.3}
+#slides{display:none}#bg2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.8s;z-index:-2}body div,td,th,a,label,h4{font-family:Num,'Tiro Devanagari Hindi',Hind,serif}
+#bg2 img.on{opacity:.3}
 header::before{background:linear-gradient(#2a092655,#2a0926aa 70%,var(--bg))!important}
 #tg2{max-width:460px;margin:auto}.gh{display:flex;align-items:center;gap:10px;color:#ffd36b;font-size:.95rem;margin:14px 0 10px}.gh::before,.gh::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#ffc54a88,transparent)}
 .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
@@ -3028,7 +3029,8 @@ const ib=[...$("panel").children].find(n=>n.querySelector&&n.querySelector("h3")
 const a12=admin;admin=async function(){await a12();cards();const {data,error}=await db.from("admin_log").select("*").order("login_at",{ascending:false}).limit(50);const f=v=>new Date(v).toLocaleString("hi-IN",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Kolkata"});hist.replaceChildren(...(error?[el("li","पहले नया SQL चलाएँ।")]:data.map(r=>{const li=el("li",`${r.name} • आया: ${f(r.login_at)} • गया: ${r.logout_at?f(r.logout_at):"लॉगआउट नहीं किया (आख़िरी बार "+f(r.last_seen)+")"}`);if(!r.logout_at){const b=el("button","लॉगआउट करें");b.type="button";b.onclick=async()=>{if(!confirm(r.name+" को लॉगआउट करें?"))return;const{error}=await db.rpc("sm_kick",{n:r.name});if(error)return alert("नहीं हो पाया: "+error.message);admin()};li.append(" ",b)}return li})))}}}
 
 </script><style>
-header{border-color:color-mix(in srgb,var(--pa,#ffc54a) 45%,transparent)!important;box-shadow:none!important}header::after{opacity:.4}header::before{opacity:.55}#bg2 img.on{opacity:.62!important}
+header{border-color:color-mix(in srgb,var(--pa,#ffc54a) 45%,transparent)!important;box-shadow:none!important}header::after{opacity:.4}header::before{opacity:.55}body div,td,th,a,label,h4{font-family:Num,'Tiro Devanagari Hindi',Hind,serif}
+#bg2 img.on{opacity:.62!important}
 .arch2{border-color:rgba(214,160,70,.45)!important;box-shadow:none!important}.arch2::before,.arch2::after{opacity:.45}.bell{position:absolute;z-index:3;top:52px;font-size:1.7rem;transform-origin:top center;animation:sw 1.6s ease-in-out infinite alternate}@keyframes sw{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
 #nbar{display:block;margin:0}#nbar[hidden]{display:none}#nbar>:not(#nbox){display:none!important}#nbox{display:block!important;margin:12px 14px;border:1px solid var(--gold);border-radius:14px;padding:10px 14px;background:var(--card)}#nsc{max-height:170px;overflow-y:auto;scrollbar-width:none}#nbox .by{display:none}#nsig{margin:8px 0 0;text-align:center;white-space:nowrap;font-size:clamp(.72rem,3.6vw,1rem);color:var(--gold);border-top:1px solid #ffffff22;padding-top:8px}
 #gal figure.cur{position:relative;overflow:hidden;aspect-ratio:4/3.6;display:flex!important;flex-direction:column;justify-content:center;isolation:isolate}#gal figure.cur::before{content:"";position:absolute;inset:-20px;background:var(--bgp) center/cover;filter:blur(18px) brightness(.55);z-index:-1}
@@ -3104,5 +3106,89 @@ if(r.card_no){const b=T("button","ID कार्ड");b.type="button";b.onclick
 async function pull(){const{data,error}=await db.from("sm_forms").select("*").order("id",{ascending:false});if(error){g("mtabs").replaceChildren();return g("mreq").textContent="आवेदन नहीं खुल सके। member3.sql चलाएँ। कारण: "+(error.code||"")+" "+error.message}all=data;show()}
 if(db){db.auth.onAuthStateChange((e,s)=>setTimeout(()=>s&&pull()));db.auth.getSession().then(r=>r.data.session&&pull())}
 })();
+</script>
+<style>
+@font-face{font-family:Num;src:local("Roboto"),local("Roboto-Regular"),local("Arial");unicode-range:U+30-39,U+20B9}
+body,input,textarea,select,button,li,p,small,b,span{font-family:Num,'Tiro Devanagari Hindi',Hind,serif!important;font-variant-numeric:tabular-nums}
+h1,h2,h3,.ttl,.slog,#count b,.sum b{font-family:Num,'Yatra One',serif!important}
+body div,td,th,a,label,h4{font-family:Num,'Tiro Devanagari Hindi',Hind,serif}
+#bg2 img.on{opacity:.55!important}
+header::before{background:linear-gradient(#2a092633,#2a092680 70%,var(--bg))!important}
+#mem .box{background:#2a0926a8!important;border:1px solid #ffc54a66;border-radius:18px}
+#mem ol{list-style:none;counter-reset:r;padding:0;margin:0 0 12px}
+#mem ol li{counter-increment:r;display:flex;justify-content:flex-start!important;gap:10px;align-items:flex-start;text-align:left;font-size:.9rem;line-height:1.55;padding:8px 10px;margin:6px 0;border:0;border-radius:10px;background:#ffc54a14}
+#mem ol li::before{content:counter(r);flex:0 0 24px;height:24px;border-radius:50%;background:#ffc54a;color:#2a0926;display:grid;place-items:center;font-size:.8rem}
+#mem h3{font-size:1.1rem;text-align:center}
+#mem .ck{display:flex;gap:10px;align-items:flex-start;text-align:left;font-size:.92rem;line-height:1.55}
+#mem .ck input{flex:0 0 22px;width:22px;height:22px;margin:2px 0;accent-color:#ff8a00}
+.arch2{border:5px solid #ffc54a!important;border-bottom:0!important;box-shadow:0 0 0 3px #7a2a4a,0 0 0 5px #ffd36b,0 0 24px #ff9a1f88,inset 0 0 0 3px #7a2a4a,inset 0 0 0 5px #e3b25c!important}
+.arch2::before,.arch2::after{width:12px!important;opacity:1!important;background:radial-gradient(circle,#ffd36b 0 2px,#ff8a00 3px 5px,transparent 6px) 0 0/12px 16px repeat-y!important}
+.adots{position:absolute;inset:8px 8px 0;border:5px dotted #ff9a1f;border-bottom:0;border-radius:inherit;pointer-events:none}
+#lon,#lca,#lex{max-height:170px;overflow-y:auto;border:1px solid #ffc54a44;border-radius:12px;padding:2px 10px}
+#lon li,#lca li,#lex li{padding:7px 0;font-size:.88rem}
+#nfab{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:21;width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%;border:2px solid #ffc54a;background:#7a2a4a;font-size:1.4rem}
+#nfab[hidden]{display:none}#nfab.new::after{content:"";position:absolute;top:2px;right:2px;width:12px;height:12px;border-radius:50%;background:#f33}
+#nsheet{position:fixed;left:8px;right:8px;bottom:78px;max-width:480px;margin:auto;max-height:65vh;overflow:auto;z-index:22;background:#2a0926;border:2px solid #ffc54a;border-radius:16px;padding:8px;visibility:hidden}
+#nsheet.open{visibility:visible}
+body:has(#admin.open) :is(#nfab,#nsheet){display:none}
+</style>
+<script>
+{const d=document,q=s=>d.querySelector(s);
+const ar=q(".arch2");if(ar){const x=d.createElement("i");x.className="adots";ar.append(x)}
+/* सूचना: कोने की घंटी में */
+const v=q(".snv");if(v){const sn=v.parentElement,f=d.createElement("button"),s=d.createElement("div");f.id="nfab";f.type="button";f.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="#ffc54a" aria-hidden="true"><path d="M12 22a2.5 2.5 0 0 0 2.5-2.5h-5A2.5 2.5 0 0 0 12 22zm7-6v-5a7 7 0 0 0-5-6.7V3a2 2 0 0 0-4 0v1.3A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/></svg>';f.setAttribute("aria-label","सूचना / Notice");s.id="nsheet";s.append(sn);d.body.append(s,f);
+const key=()=>JSON.stringify((site.notices||[]).map(n=>n.d));
+f.onclick=()=>{if(s.classList.toggle("open")){f.classList.remove("new");try{localStorage.setItem("nk",key())}catch(e){}}};
+setInterval(()=>{f.hidden=sn.hidden;if(sn.hidden)s.classList.remove("open");let o="";try{o=localStorage.getItem("nk")}catch(e){}f.classList.toggle("new",!s.classList.contains("open")&&o!==key())},1000)}
+/* सूची अपने-आप ऊपर */
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches)["lon","lca","lex"].forEach(id=>{const u=d.getElementById(id);if(!u)return;let hold=0,end=0;["pointerdown","touchmove","wheel"].forEach(t=>u.addEventListener(t,()=>hold=Date.now()+5000,{passive:true}));
+setInterval(()=>{if(Date.now()<hold||u.scrollHeight<=u.clientHeight+2)return;if(u.scrollTop+u.clientHeight>=u.scrollHeight-1){if(++end>30){u.scrollTop=0;end=0}}else u.scrollTop+=1},60)});
+/* भाषा: बचे हुए शब्द */
+const P=`सदस्यता|Membership
+आपका स्वागत है|Welcome
+सराय बख्श नवयुवक पूजा समिति, सारण, बिहार। समिति में जुड़ने के लिए रुचि दिखाने के लिए आपका हार्दिक स्वागत है। कृपया नीचे फ़ॉर्म भरें।|Saray Bakhsh Navyuvak Puja Samiti, Saran, Bihar. Thank you for your interest in joining. Please fill in the form below.
+नाम *|Name *
+पिता का नाम (वैकल्पिक)|Father's name (optional)
+उम्र *|Age *
+मोबाइल / WhatsApp नंबर *|Mobile / WhatsApp number *
+पता *|Address *
+फोटो (वैकल्पिक)|Photo (optional)
+सदस्यता ग्रहण करने के नियम एवं शर्तें|Membership terms and conditions
+पिछले 6 महीने में समिति के कार्यों में सम्मिलित हुए हैं|I have taken part in Samiti work in the last 6 months
+कार्यक्रम में सहयोग किया है|I have helped at programmes
+सराय बख्श गाँव के निवासी हैं या समिति से जुड़े हुए हैं|I live in Saray Bakhsh village or am connected with the Samiti
+नियम और अनुशासन का पालन करेंगे|I will follow the rules and discipline
+हर कार्यक्रम में समय पर उपस्थित रहेंगे|I will attend every programme on time
+समिति के फैसले को अंतिम मानेंगे|I will accept the Samiti's decision as final
+जानकारी बिना अनुमति बाहर नहीं देंगे|I will not share information outside without permission
+उम्र 18 वर्ष से कम होने पर अभिभावक की अनुमति ली है|If under 18, I have my guardian's permission
+मैंने सारे नियम और शर्तें पढ़ ली हैं और मैं इनसे सहमत हूँ|I have read and agree to all the terms and conditions
+आपकी जानकारी और फोटो केवल सदस्यता जाँच के लिए समिति देखेगी।|The Samiti will view your details and photo only to check your membership.
+जमा करें|Submit
+आवेदन की स्थिति देखें|Check application status
+मोबाइल नंबर|Mobile number
+जाँचें|Check
+हमारे WhatsApp ग्रुप से जुड़ें|Join our WhatsApp group
+📢 समिति की सूचना|📢 Samiti notices
+वेबसाइट संस्करण 10|Website version 10
+सदस्यता Requests|Membership requests
+नया फ़ॉर्म|New forms
+कोई फ़ॉर्म नहीं।|No forms.`;
+const M=new Map(P.split("\n").map(l=>l.split("|")));
+for(const[k,v]of Object.entries({"समिति का लोगो":"Samiti logo","आपका WhatsApp नंबर (10 अंक":"Your WhatsApp number (10 digits","राशि (₹":"Amount (₹","ID (ईमेल या मोबाइल नंबर":"ID (email or mobile number","सूचना और संपर्क बदलें":"Change notice and contact","होम पेज की सूचना":"Home page notice","संपर्क नंबर (10 अंक":"Contact number (10 digits","गैलरी फोटो छिपाएँ / दिखाएँ":"Hide / show gallery photos","नई ID (4-20 अक्षर: a-z, 0-9, _":"New ID (4-20 characters: a-z, 0-9, _","नया पासवर्ड (कम से कम 10 अक्षर":"New password (at least 10 characters","यह वेबसाइट समिति की जानकारी के लिए है। सहयोग पूरी तरह स्वैच्छिक है। भुगतान से पहले प्राप्तकर्ता का नाम जाँचें":"This website is for Samiti information. Contribution is fully voluntary. Check the receiver's name before paying","UPI PIN या OTP किसी को न बताएँ। त्योहार की तारीखें बदल सकती हैं। फोटो और नाम सदस्यों की सहमति से दिखाए गए हैं":"Never share your UPI PIN or OTP. Festival dates may change. Photos and names are shown with members' consent","सुधार या हटाने के लिए समिति से संपर्क करें।":"Contact the Samiti for corrections or removal.","🙏 धन्यवाद 🙏":"🙏 Thank you 🙏","कोषाध्यक्ष को WhatsApp करें":"WhatsApp the treasurer","एडमिन 1 को भेजें":"Send to Admin 1","एडमिन 2 को भेजें":"Send to Admin 2","बंद करें":"Close","© सराय बख्श नवयुवक पूजा समिति, रायपुरा, सारण":"© Saray Bakhsh Navyuvak Puja Samiti, Raipura, Saran","WhatsApp पर भेजें":"Send on WhatsApp","मकर संक्रांति":"Makar Sankranti","सरस्वती पूजा":"Saraswati Puja","महाशिवरात्रि":"Maha Shivratri","होली":"Holi","चैती छठ":"Chaiti Chhath","राम नवमी":"Ram Navami","रक्षा बंधन":"Raksha Bandhan","जन्माष्टमी":"Janmashtami","गणेश चतुर्थी":"Ganesh Chaturthi","नवरात्रि आरंभ":"Navratri begins","दशहरा":"Dussehra","दीपावली":"Diwali","छठ पूजा":"Chhath Puja","अगला पर्व":"Next festival","आज है, शुभकामनाएँ!":"Today, best wishes!","दिन":"days","घंटे":"hours","मिनट":"min","सेकंड":"sec","संजय पांडे":"Sanjay Pandey","अध्यक्ष":"President","रवि सिंह":"Ravi Singh","सचिव":"Secretary","जैनेंद्र कु॰ सिंह":"Jainendra Kr. Singh","कोषाध्यक्ष":"Treasurer","अरविंद कु॰ सिंह":"Arvind Kr. Singh","रोहित शर्मा":"Rohit Sharma","प्रदीप सिंह":"Pradeep Singh","बसंत कुमार":"Basant Kumar","शुभम पांडेय":"Shubham Pandey","प्रकाश कु॰ सिंह":"Prakash Kr. Singh","ऋषिराज कुमार":"Rishiraj Kumar","सिद्धार्थ कुमार":"Siddharth Kumar","सोनू कुमार":"Sonu Kumar","आर्यन राज":"Aryan Raj","संत सिंह":"Sant Singh","आयुष कुमार":"Ayush Kumar","समिति की झलक":"Samiti glimpses","UPI ऐप से भुगतान करें":"Pay with UPI app","हिसाब लोड नहीं हुआ। दोबारा कोशिश करें।":"Accounts did not load. Try again.","सेव नहीं हुआ। एडमिन अनुमति जाँचें।":"Not saved. Check admin permission.","भुगतान के बाद जानकारी भरें, फिर कोषाध्यक्ष को WhatsApp पर सूचना भेजें।":"After paying, fill in details, then inform the treasurer on WhatsApp.","10 अंकों का सही WhatsApp नंबर भरें।":"Enter a valid 10-digit WhatsApp number.","नाम, राशि और 12 अंकों का UTR सही भरें।":"Enter correct name, amount and 12-digit UTR.","कम से कम 10 अक्षर रखें और दोनों जगह एक जैसा भरें।":"Use at least 10 characters and type the same in both.","पासवर्ड बदल गया।":"Password changed.","रिपोर्ट लोड नहीं हुई":"Report did not load","चंदा":"Donation","तारीख":"Date","मोबाइल":"Mobile","तरीका":"Method","राशि":"Amount","ऑनलाइन":"Online","विसर्जन यात्रा":"Visarjan procession","विसर्जन टोली":"Visarjan team","धार्मिक आयोजन":"Religious event","घाट पर समिति":"Samiti at the ghat","विसर्जन से पहले":"Before visarjan","दीपों के साथ ग्रामवासी":"Villagers with lamps","माँ सरस्वती की पूजा":"Worship of Maa Saraswati","दीपोत्सव":"Festival of lamps","होली के गीत":"Holi songs","पूजा पंडाल":"Puja pandal","माँ सरस्वती":"Maa Saraswati","सजा हुआ पंडाल":"Decorated pandal","रंग-गुलाल":"Colours of Holi","घाट की रंगाई":"Painting the ghat","अभी कोई नई सूचना नहीं।":"No new notice yet.","UPI ID कॉपी करें":"Copy UPI ID","UPI ऐप से भुगतान":"Pay with UPI app","ID कार्ड जाँचें":"Verify ID card","अभी जाँच उपलब्ध नहीं।":"Verification not available now.","जाँच नहीं हो सकी।":"Could not verify.","❌ इस नंबर का कोई कार्ड दर्ज नहीं है।":"❌ No card is registered for this number.","✅ मान्य सदस्य कार्ड":"✅ Valid member card","↑ ऊपर जाएँ":"↑ Go to top","ID और पासवर्ड दोनों भरें।":"Enter both ID and password.","Login नहीं हुआ":"Login failed","हिसाब लोड नहीं हुआ":"Accounts did not load","नई सूचना":"New notice","यह फोटो website से हटाएँ":"Remove this photo from website","सूचना बदलें":"Edit notice","सूचना हटाएँ":"Delete notice","कार्ड रद्द करें":"Cancel card","‹ पिछला":"‹ Previous","अगला ›":"Next ›","सराय बख्श पूजा समिति":"Saray Bakhsh Puja Samiti","होम":"Home","ID कार्ड जाँच":"ID card check","आय-खर्च":"Income and expense","संपर्क और पूजा स्थल":"Contact and puja venue","मेन्यू":"Menu","📞 कॉल करें":"📞 Call","📍 पूजा स्थल Google Maps पर":"📍 Puja venue on Google Maps","पिछला":"Previous","अगला":"Next","यह फोटो हमेशा के लिए हटाएँ":"Delete this photo forever","पहले फोटो चुनें।":"Choose a photo first.","रायपुरा • सारण • बिहार":"Raipura • Saran • Bihar","ग्रुप QR":"Group QR","💬 ग्रुप में शामिल हों":"💬 Join the group","WhatsApp ग्रुप":"WhatsApp group","✅ अभी कोई भुगतान जाँच के लिए बाकी नहीं है।":"✅ No payment is waiting for verification.","📍 रायपुरा, सारण, बिहार":"📍 Raipura, Saran, Bihar","आस्था हमारी पहचान, एकता हमारी शक्ति":"Faith is our identity, unity is our strength","📱 ऑनलाइन (UPI":"📱 Online (UPI","💵 नकद":"💵 Cash","आपने सहयोग कैसे दिया":"How did you contribute","UTR (12 अंक, वैकल्पिक":"UTR (12 digits, optional","यह एंट्री हटाएँ":"Delete this entry","अगर UPI ऐप भुगतान रोके, तो ऊपर वाला QR स्कैन करें।":"If the UPI app blocks payment, scan the QR above.","नया":"New","पदाधिकारी":"Office bearers","सदस्यगण":"Members","⚙️ एडमिन पैनल":"⚙️ Admin panel","बिल की फोटो (वैकल्पिक":"Bill photo (optional","सदस्य बदलें (नाम, पद, फोटो, क्रम":"Edit members (name, post, photo, order","सहयोग रसीद":"Contribution receipt","रसीद नं०":"Receipt no.","दिनांक":"Date","मोबाइल नं०":"Mobile no.","राशि ₹":"Amount ₹","शब्दों में":"In words","रुपये मात्र":"rupees only","भुगतान का तरीका":"Payment method","पाने वाले":"Received by","जारी करने वाले":"Issued by","पूजा समिति":"Puja Samiti","✔ समिति ने भुगतान जाँच लिया है":"✔ Samiti has verified the payment","धन्यवाद":"Thank you","सुरक्षा जाँच":"Security check","सुरक्षा जाँच का जवाब सही भरें।":"Answer the security question correctly.","रसीद डाउनलोड करें":"Download receipt","अपनी रसीद डाउनलोड करें":"Download your receipt","मोबाइल नंबर या UTR":"Mobile number or UTR","रसीद खोजें":"Find receipt","कोई सत्यापित रसीद नहीं मिली।":"No verified receipt found.","डाउनलोड":"Download","अपनी रसीद":"Your receipt","आख़िरी बार अपडेट":"Last updated","अभी कोई ऑनलाइन सहयोग नहीं।":"No online contributions yet.","अभी कोई नकद सहयोग नहीं।":"No cash contributions yet.","बिल देखें":"View bill","अभी कोई खर्च नहीं।":"No expenses yet.","विवरण और राशि सही भरें।":"Enter correct item and amount.","WhatsApp पर रसीद भेजें":"Send receipt on WhatsApp","क्या आप वाकई इसे डिलीट करना चाहते हैं":"Are you sure you want to delete this","पद":"Post","रद्द करें":"Cancel","नाम / विवरण":"Name / item","एंट्री बदलें":"Edit entry","कुल सहयोग: Rs.":"Total contribution: Rs.","कुल खर्च: Rs.":"Total expense: Rs.","शेष: Rs.":"Balance: Rs.","मुख्य सदस्य":"Main members","…और अन्य सदस्य":"…and other members","ग्रुप में शामिल हों":"Join the group","कॉल करें":"Call","पूजा स्थल Google Maps पर":"Puja venue on Google Maps","ज़रूरी जानकारी":"Important information","समिति की सूचना":"Samiti notices","यह वेबसाइट समिति की जानकारी के लिए है।":"This website is for Samiti information.","सहयोग देना पूरी तरह आपकी मर्ज़ी है।":"Contributing is entirely your choice.","पैसा भेजने से पहले लेने वाले का नाम देख लें।":"Check the receiver's name before sending money.","अपना UPI PIN या OTP किसी को न बताएँ।":"Never share your UPI PIN or OTP.","त्योहार की तारीख बदल सकती है।":"Festival dates may change.","फोटो या नाम हटवाना हो, तो समिति से बात करें।":"To remove a photo or name, talk to the Samiti.","जाँच के लिए स्कैन करें":"Scan to verify","यह सरकारी पहचान पत्र नहीं है।":"This is not a government ID.","मिलने पर समिति को लौटाएँ।":"If found, return to the Samiti.","कार्ड सही है। पलटने के लिए छुएँ।":"Card is valid. Tap to flip.","कम दिखाएँ":"Show less","और देखें":"See more","रसीद WhatsApp पर भेजें":"Send receipt on WhatsApp","अध्यक्ष के हस्ताक्षर (सिर्फ़ एडमिन देख सकते हैं":"President's signature (admins only","लॉगिन इतिहास":"Login history","सेव नहीं हुआ":"Not saved","सभी सदस्यों के कार्ड नंबर बनाएँ":"Create card numbers for all members","कार्ड बनाएँ":"Create card","नाम भरें":"Enter name","ID कार्ड":"ID card","लॉगआउट करें":"Log out","लिंक खोलें ↗":"Open link ↗","पिता":"Father","पता":"Address"}))M.set(k,v);
+const long=[...M.keys()].filter(k=>k.length>7).sort((a,b)=>b.length-a.length);
+const tr=h=>{const t=h.trim();if(!/[\u0900-\u097f]/.test(t))return h;if(M.has(t))return h.replace(t,()=>M.get(t));for(const k of long)if(h.includes(k))h=h.split(k).join(M.get(k));return h};
+/* रसीद/कार्ड (canvas) और पॉप-अप */
+const en=()=>d.documentElement.lang==="en",C=CanvasRenderingContext2D.prototype,ft=C.fillText,F=Object.getOwnPropertyDescriptor(C,"font");
+C.fillText=function(v,...a){return ft.call(this,en()?tr(String(v)):v,...a)};
+Object.defineProperty(C,"font",{configurable:true,get:F.get,set(v){F.set.call(this,String(v).replace(/(px\s+)/,"$1Num, "))}});
+document.fonts?.load("16px Num","0123456789");
+for(const f of["alert","confirm"]){const o=window[f].bind(window);window[f]=m=>o(en()||d.querySelector("#admin.open")&&localStorage.getItem("alang")==="en"?tr(String(m)):m)}
+const one=(o,k,en)=>{const c=o[k];if(o["_s"+k]!==c)o["_h"+k]=c;const h=o["_h"+k],t=h.trim(),n=en&&!o.parentElement?.closest(".snv article p,#nbox li")?tr(h):h;o["_s"+k]=n;if(n!==c)o[k]=n};
+const run=()=>{let al="";try{al=localStorage.getItem("alang")}catch(e){}
+const en=x=>x.closest("#admin")?al==="en":d.documentElement.lang==="en";
+const w=d.createTreeWalker(d.body,4);let n;while(n=w.nextNode()){const p=n.parentElement;if(!/SCRIPT|STYLE|TEXTAREA/.test(p.tagName))one(n,"data",en(p))}
+d.querySelectorAll("[placeholder]:not([data-ph])").forEach(e=>{if(!e.closest("#admin"))one(e,"placeholder",en(e))})};
+setInterval(run,400)}
 </script>
 </body></html>
