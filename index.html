@@ -3351,6 +3351,11 @@ html.app #appmore button:active{background:#ffc54a1f}
 html.app #wa,html.app #up,html.app #nfab{bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
 html.app #nsheet{bottom:calc(132px + env(safe-area-inset-bottom,0px))!important}
 html.app #admin.open~#appbar,html.app:has(#admin.open) #appbar{display:none}
+html.app .av-off{display:none!important}
+html.app .av-in{animation:avin .28s ease-out}
+@keyframes avin{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+html.app body{overflow-x:hidden}
+@media(prefers-reduced-motion:reduce){html.app .av-in{animation:none}}
 </style>
 <script>
 /* केवल ऐप (APK) में नीचे का मेन्यू */
@@ -3363,17 +3368,26 @@ P.card='<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" 
 const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+P[k]+'</svg>';
 const bar=document.createElement("div"),more=document.createElement("div"),sheet=document.createElement("div");
 bar.id="appbar";more.id="appmore";more.append(sheet);
-const go=id=>{more.classList.remove("open");if(!id){scrollTo({top:0,behavior:"smooth"});return}
-const a=document.querySelector('nav a[href="#'+id+'"]');if(a)a.click();else document.getElementById(id)?.scrollIntoView({behavior:"smooth"})};
+const go=id=>{more.classList.remove("open");mark();if(id==="admin"){document.querySelector('nav a[href="#admin"]').click();return}
+const h="#"+(id||"home");if(location.hash===h){show(true);scrollTo(0,0)}else location.hash=h};
 const make=(box,k,hi,eng,fn,wrap)=>{const b=document.createElement("button");b.type="button";b.innerHTML=(wrap?"<i>"+icon(k)+"</i>":icon(k))+"<span>"+(en?eng:hi)+"</span>";b.onclick=fn;box.append(b);return b};
 const tabs=[["","home","होम","Home"],["fest","cal","त्योहार","Festivals"],["donate","heart","सहयोग","Donate"],["gallery","img","गैलरी","Gallery"]].map(t=>[t[0],make(bar,t[1],t[2],t[3],()=>go(t[0]),true)]);
 const mb=make(bar,"menu","और","More",()=>{more.classList.toggle("open");mark()},true);
 [["team","users","समिति","Committee"],["idcheck","card","ID कार्ड जाँच","Check ID card"],["acc","book","हिसाब","Accounts"],["contact","pin","पूजा स्थल","Venue"],["disc","info","अस्वीकरण","Disclaimer"],["admin","lock","एडमिन","Admin"]].forEach(t=>make(sheet,t[1],t[2],t[3],()=>{go(t[0]);mark()}));
 more.onclick=e=>{if(e.target===more){more.classList.remove("open");mark()}};
 document.body.append(more,bar);
-function mark(){let cur="";for(const id of ["fest","team","gallery","donate","acc","contact"]){const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<innerHeight*.45)cur=id}
-const open=more.classList.contains("open"),hit=tabs.find(t=>t[0]===cur);
+/* हर मेन्यू की अलग स्क्रीन */
+const V={home:["home","nbar","snb","about",".toran",".band"],fest:["fest"],team:["team","mem","group"],idcheck:["idcheck"],gallery:["gallery"],donate:["donate","myrec"],acc:["acc"],contact:["contact","footer"],disc:["disc"]};
+let view="";
+function mark(){const open=more.classList.contains("open"),hit=tabs.find(t=>(t[0]||"home")===view);
 tabs.forEach(t=>t[1].classList.toggle("on",!open&&t===hit));mb.classList.toggle("on",open||!hit)}
-addEventListener("scroll",mark,{passive:true});mark()}}
+function show(anim){const h=location.hash.slice(1);if(h==="admin")return;
+const t=h&&document.getElementById(h),next=!h?"home":V[h]?h:Object.keys(V).find(k=>V[k].some(x=>t&&t.closest(x[0]==="."?x:x==="footer"?x:"#"+x)));
+if(!next)return;const changed=next!==view;view=next;
+for(const e of document.body.children){if(!e.matches("section,header,footer,.toran,.band")||e.id==="admin")continue;
+const on=V[view].some(x=>e.matches(x[0]==="."||x==="footer"?x:"#"+x));e.classList.toggle("av-off",!on);e.classList.remove("av-in");if(on&&anim&&changed){void e.offsetWidth;e.classList.add("av-in")}}
+mark();if(changed){scrollTo(0,0);setTimeout(()=>{scrollTo(0,0);dispatchEvent(new Event("resize"))},60)}}
+addEventListener("hashchange",()=>{more.classList.remove("open");show(true)});
+show(false);document.addEventListener("DOMContentLoaded",()=>{view="";show(false)});addEventListener("load",()=>{view="";show(false)})}}
 </script>
 </body></html>
