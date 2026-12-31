@@ -3000,8 +3000,6 @@ const qc=new URLSearchParams(location.search).get("card");if(qc){$("cno").value=
 /*v12*/
 {const B=(t,f)=>{const b=el("button",t);b.onclick=f;return b},H1=t=>el("h3",t),wm=async(x,w,h)=>{const lg=await load1(logo.src),n=Math.max(40,w*.16);x.save();x.globalAlpha=.32;x.beginPath();x.arc(w-n/2-8,h-n/2-8,n/2,0,7);x.clip();x.drawImage(lg,w-n-8,h-n-8,n,n);x.restore()};window.wm=wm;
 document.querySelector("header .halo").parentElement.classList.add("arch2");
-/* और देखें */
-["lon","lca","lex"].forEach(id=>{const u=$(id),b=el("button");b.className="more";u.after(b);let open=false;const f=()=>{const L=[...u.children];L.forEach((li,i)=>li.hidden=!open&&i>=5);b.hidden=L.length<=5;b.textContent=open?"कम दिखाएँ":`और देखें (${L.length-5})`};b.onclick=()=>{open=!open;f()};new MutationObserver(f).observe(u,{childList:true});f()});
 /* सूचना के अंत में समिति का नाम */
 {const ol=document.querySelector("#nbox ol");const f=()=>[...ol.children].forEach(li=>{if(!li.querySelector(".by")){[...li.querySelectorAll("b")].forEach(b=>{if(b.textContent.includes("नवयुवक पूजा समिति")){const p=b.previousSibling;if(p&&p.nodeType===3)p.data=p.data.replace(/[-–—\s]+$/,"");b.remove()}});li.append(el("span","— सराय बख्श नवयुवक पूजा समिति","by"))}});new MutationObserver(()=>setTimeout(f,0)).observe(ol,{childList:true});f()}
 /* रसीद WhatsApp */
