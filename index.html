@@ -3305,20 +3305,41 @@ if(!P.hidden)admin()}
 d.innerHTML='<h3 style="margin-top:14px!important">राशि वाला QR</h3><input id="qam" type="number" inputmode="decimal" min="1" max="100000" placeholder="राशि (₹) लिखें"><div style="text-align:center"><img id="qimg" alt="UPI QR" hidden style="width:220px;max-width:100%"><p id="qtx" style="font-weight:700"></p></div>';
 u.closest(".box").append(d);const a=d.querySelector("#qam"),im=d.querySelector("#qimg"),tx=d.querySelector("#qtx");
 const draw=()=>{const v=Number(a.value),id=site.upi||CFG.upiId,nm=site.upiName||CFG.upiName;if(!(v>=1&&v<=100000)||!id){im.hidden=true;tx.textContent="";return}
-const q=qrcode(0,"M");q.addData(`upi://pay?pa=${id}&pn=${encodeURIComponent(nm)}&am=${v.toFixed(2)}&cu=INR`);q.make();im.src=q.createDataURL(8,16);im.hidden=false;tx.textContent="₹"+v.toLocaleString("en-IN")+" • "+nm+" • "+id};
+const q=qrcode(0,"M");q.addData(`upi://pay?pa=${id}&pn=${encodeURIComponent(nm)}&am=${v.toFixed(2)}&cu=INR${site.remark?"&tn="+encodeURIComponent(site.remark):""}`);q.make();im.src=q.createDataURL(8,16);im.hidden=false;tx.textContent="₹"+v.toLocaleString("en-IN")+" • "+nm+" • "+id};
 a.oninput=draw}}
 </script>
 <script>
-/* सहयोग: राशि के हिसाब से QR और UPI ऐप लिंक */
-{const P=document.getElementById("upi"),da=document.getElementById("da");if(P&&da&&typeof qrcode==="function"){
-const q1=document.createElement("input");q1.id="qa2";q1.type="number";q1.min="1";q1.max="100000";q1.inputMode="decimal";P.before(q1);
-const draw=()=>{const im=P.querySelector("img"),a=P.querySelector('a[href^="upi:"]'),en=document.getElementById("lang")?.textContent.trim()!=="English";
-q1.placeholder=en?"Enter amount (₹) for QR":"राशि (₹) लिखें, QR बन जाएगा";if(!im)return;
-const id=site.upi||CFG.upiId,nm=site.upiName||CFG.upiName,v=Number(q1.value);
-const link=`upi://pay?pa=${id}&pn=${encodeURIComponent(nm)}${v>=1&&v<=100000?"&am="+v.toFixed(2):""}&cu=INR`;
+/* सहयोग: एडमिन द्वारा तय राशि QR और UPI ऐप लिंक में */
+{const P=document.getElementById("upi"),da=document.getElementById("da"),qam=document.getElementById("qam");if(P&&typeof qrcode==="function"){
+const tag=document.createElement("p");tag.id="amtTag";tag.hidden=true;tag.style.cssText="white-space:pre-line;text-align:center;font-weight:700;font-size:1.3rem;color:var(--gold);margin:0 0 8px";P.before(tag);
+const amt=()=>{const v=Number(typeof site!=="undefined"&&site.amount);return v>=1&&v<=100000?v:0};
+const note=()=>String((typeof site!=="undefined"&&site.remark)||""),tn=()=>note()?"&tn="+encodeURIComponent(note()):"";
+const draw=()=>{const im=P.querySelector("img"),a=P.querySelector('a[href^="upi:"]'),v=amt(),id=site.upi||CFG.upiId,nm=site.upiName||CFG.upiName;
+tag.hidden=!v&&!note();const hi=document.getElementById("lang")?.textContent.trim()==="English";tag.textContent=[v?(hi?"सहयोग राशि: ₹":"Amount: ₹")+v.toLocaleString("en-IN"):"",note()?"Remark: "+note():""].filter(Boolean).join("\n");
+if(da&&(!da.value||da.value===da.dataset.auto)){da.value=v||"";da.dataset.auto=da.value}
+const cp=P.querySelector("button");if(a&&cp&&!P.querySelector(".prow")){const r=document.createElement("div");r.className="prow";a.before(r);r.append(a,cp)}
+if(!im||!id)return;
+const link=`upi://pay?pa=${id}&pn=${encodeURIComponent(nm)}${v?"&am="+v.toFixed(2):""}&cu=INR${tn()}`;
 const q=qrcode(0,"M");q.addData(link);q.make();im.src=q.createDataURL(8,16);if(a)a.href=link};
-q1.oninput=()=>{da.value=q1.value;draw()};da.addEventListener("input",()=>{q1.value=da.value;draw()});
+if(qam){const rm=document.createElement("input");rm.id="qrm";rm.maxLength=40;rm.placeholder="UPI remark (जैसे: Saraswati Puja Chanda)";qam.after(rm);
+const save1=async(v,n)=>{if(!db)return;site.amount=v;site.remark=n;await save();qam.value=v||"";rm.value=n;qam.dispatchEvent(new Event("input"))};
+const mk=(t,f)=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=f;return b};
+rm.after(mk("सेव करें",()=>{const v=Number(qam.value);if(qam.value&&!(v>=1&&v<=100000)){alert("1 से 100000 के बीच राशि भरें।");return}save1(v,rm.value.trim())}),mk("हटाएँ",()=>save1(0,"")))}
+const ap=apply;apply=function(){ap();draw();if(qam&&document.activeElement!==qam){qam.value=amt()||"";const r=document.getElementById("qrm");if(r&&document.activeElement!==r)r.value=note();qam.dispatchEvent(new Event("input"))}};
 new MutationObserver(draw).observe(P,{childList:true});document.getElementById("lang")?.addEventListener("click",()=>setTimeout(draw,100));draw()}}
+</script>
+<style>
+#nclose{position:absolute;top:12px;right:14px;z-index:2;width:30px;height:30px;min-height:0;margin:0!important;padding:0!important;border:0;border-radius:50%;background:#2a0926;color:#ffd36b;font-size:1.2rem;line-height:30px}
+#nsheet .snh{padding-left:44px;padding-right:44px}
+#nsheet .snv{transition:none}#nsheet .snt p{max-height:none;overflow:visible}
+#upi .prow{display:flex;gap:8px;max-width:320px;margin:10px auto}#upi .prow>*{flex:1;width:auto;min-width:0;margin:0;padding:8px 6px;font-size:.82rem;min-height:40px;display:flex;align-items:center;justify-content:center}
+</style>
+<script>
+{const s=document.getElementById("nsheet");if(s){const x=document.createElement("button");x.id="nclose";x.type="button";x.textContent="×";x.setAttribute("aria-label","बंद करें / Close");x.onclick=()=>s.classList.remove("open");s.append(x);
+/* append के बाद भी कार्ड वाली style बटन पर न लगे */
+x.style.cssText="position:absolute!important;border:0!important;box-shadow:none!important;border-radius:50%!important";
+const v=s.querySelector(".snv"),t=s.querySelector(".snt");if(v&&t&&window.ResizeObserver){const ro=new ResizeObserver(()=>{const c=[...t.children].find((e,i)=>s.querySelectorAll(".snd button")[i]?.classList.contains("on"))||t.children[0];if(c&&c.firstChild.offsetHeight)v.style.height=c.firstChild.offsetHeight+"px"});
+const watch=()=>{ro.disconnect();[...t.children].forEach(c=>ro.observe(c.firstChild))};new MutationObserver(watch).observe(t,{childList:true});watch()}}}
 </script>
 <script>
 if(typeof db!=="undefined"&&db){const g=i=>document.getElementById(i),E=(t,x)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;return e},H=document.documentElement;
