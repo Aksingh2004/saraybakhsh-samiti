@@ -3,7 +3,7 @@
 <meta name="robots" content="index,follow,noimageindex"><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#2a0926"><style>html,body{overscroll-behavior-y:contain}</style><script>/* ऐप खुलने का एनिमेशन (appintro) */
 {let app=document.referrer.startsWith("android-app://online.techyatra.")||/[?&]app=1\b/.test(location.search),seen=false;
 try{if(app)sessionStorage.setItem("isApp","1");app=sessionStorage.getItem("isApp")==="1";seen=!!sessionStorage.getItem("intro")}catch(e){}
-if(app&&!seen&&location.hash!=="#admin"){try{sessionStorage.setItem("intro","1")}catch(e){}
+if(app&&!seen&&location.hash!=="#admin"&&!navigator.userAgent.includes("SBNative")){try{sessionStorage.setItem("intro","1")}catch(e){}
 const d=document.createElement("div");d.id="intro";
 d.innerHTML='<style>#intro{position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:radial-gradient(circle at 50% 40%,#5a1747,#2a0926 65%);text-align:center;transition:opacity .5s,transform .5s}#intro.out{opacity:0;transform:scale(1.08);pointer-events:none}#intro .r{position:relative;width:150px;height:150px;animation:inz .7s cubic-bezier(.2,1.4,.4,1) both}#intro img{position:absolute;inset:14px;width:122px;height:122px;border-radius:50%}#intro .r:before,#intro .r:after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid transparent;border-top-color:#ffc54a;border-bottom-color:#ff8a00;animation:insp 1.4s linear infinite}#intro .r:after{inset:-12px;border-width:1.5px;animation:insp 2.2s linear infinite reverse}#intro b{color:#ffd36b;font:600 21px/1.5 Hind,sans-serif;padding:0 20px;animation:inup .6s .35s both}#intro span{color:#ffe9c4;font:16px Hind,sans-serif;letter-spacing:2px;animation:inup .6s .65s both}@keyframes inz{from{opacity:0;transform:scale(.5)}}@keyframes insp{to{transform:rotate(360deg)}}@keyframes inup{from{opacity:0;transform:translateY(16px)}}@media(prefers-reduced-motion:reduce){#intro *,#intro *:before,#intro *:after{animation:none!important}}</style><div class="r"><img src="/icon-512.png" alt=""></div><b>सराय बख्श नवयुवक पूजा समिति</b><span>॥ जय माता दी ॥</span>';
 document.documentElement.append(d);
@@ -3412,8 +3412,11 @@ html.app #nsheet{bottom:calc(132px + env(safe-area-inset-bottom,0px))!important}
 html.app #admin.open~#appbar,html.app:has(#admin.open) #appbar{display:none}
 html.app .av-off{display:none!important}
 html.app .av-in{animation:avin .28s ease-out}
-@keyframes avin{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes avin{from{opacity:0}to{opacity:1}}
 html.app body{overflow-x:hidden}
+html.app{scroll-behavior:auto;overflow-x:hidden}
+html.app #appbar{transform:translateZ(0)}
+html.app #sky div{animation:none}
 @media(prefers-reduced-motion:reduce){html.app .av-in{animation:none}}
 </style>
 <script>
