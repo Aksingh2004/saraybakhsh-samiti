@@ -1,14 +1,19 @@
 package app;
 
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
 import android.app.Activity;
 import android.content.*;
+import android.graphics.*;
 import android.net.Uri;
 import android.os.*;
 import android.print.PrintManager;
 import android.provider.MediaStore;
 import android.util.Base64;
+import android.view.*;
+import android.view.animation.LinearInterpolator;
 import android.webkit.*;
-import android.widget.Toast;
+import android.widget.*;
 import java.io.OutputStream;
 
 public class Main extends Activity {
@@ -26,16 +31,26 @@ public class Main extends Activity {
 
     WebView web;
     ValueCallback<Uri[]> picker;
+    View splash;
+    long start;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         web = new WebView(this);
         web.setBackgroundColor(0xff2a0926);
         web.setOverScrollMode(WebView.OVER_SCROLL_NEVER);
-        setContentView(web);
+        FrameLayout root = new FrameLayout(this);
+        root.addView(web);
+        splash = makeSplash();
+        root.addView(splash);
+        web.setVisibility(View.INVISIBLE);
+        setContentView(root);
+        start = SystemClock.uptimeMillis();
+        root.postDelayed(this::hideSplash, 6000);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
+        s.setUserAgentString(s.getUserAgentString() + " SBNative");
         web.addJavascriptInterface(new Bridge(), "SB");
         web.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
@@ -44,7 +59,10 @@ public class Main extends Activity {
                 open(new Intent(Intent.ACTION_VIEW, u));
                 return true;
             }
-            @Override public void onPageFinished(WebView v, String url) { v.evaluateJavascript(JS, null); }
+            @Override public void onPageFinished(WebView v, String url) {
+                v.evaluateJavascript(JS, null);
+                v.postDelayed(Main.this::hideSplash, Math.max(0, 1800 - (SystemClock.uptimeMillis() - start)));
+            }
             @Override public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
                 if (r.isForMainFrame()) v.loadDataWithBaseURL(null, "<meta name=viewport content='width=device-width'><body style='background:#2a0926;color:#ffd36b;text-align:center;padding-top:40vh;font-size:20px'>इंटरनेट कनेक्शन जाँचें<br><br><a style='color:#fff' href='" + HOME + "'>दोबारा कोशिश करें</a>", "text/html", "utf-8", null);
             }
@@ -59,6 +77,66 @@ public class Main extends Activity {
             }
         });
         web.loadUrl(HOME);
+    }
+
+    /* खुलने का एनिमेशन: पेज लोड होते समय भी न अटके, इसलिए Android में */
+    View makeSplash() {
+        float d = getResources().getDisplayMetrics().density;
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setGravity(Gravity.CENTER);
+        box.setBackgroundColor(0xff2a0926);
+        box.setClickable(true);
+
+        FrameLayout logo = new FrameLayout(this);
+        final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeWidth(3 * d);
+        View ring = new View(this) {
+            @Override protected void onDraw(Canvas c) {
+                float m = 2 * d;
+                RectF r = new RectF(m, m, getWidth() - m, getHeight() - m);
+                p.setColor(0xffffc54a);
+                c.drawArc(r, 225, 90, false, p);
+                p.setColor(0xffff8a00);
+                c.drawArc(r, 45, 90, false, p);
+            }
+        };
+        logo.addView(ring, new FrameLayout.LayoutParams((int) (150 * d), (int) (150 * d)));
+        ImageView img = new ImageView(this);
+        img.setImageResource(R.drawable.logo);
+        img.setOutlineProvider(new ViewOutlineProvider() {
+            @Override public void getOutline(View v, Outline o) { o.setOval(0, 0, v.getWidth(), v.getHeight()); }
+        });
+        img.setClipToOutline(true);
+        logo.addView(img, new FrameLayout.LayoutParams((int) (122 * d), (int) (122 * d), Gravity.CENTER));
+        box.addView(logo, new LinearLayout.LayoutParams((int) (150 * d), (int) (150 * d)));
+
+        TextView name = new TextView(this);
+        name.setText("सराय बख्श नवयुवक पूजा समिति\n॥ जय माता दी ॥");
+        name.setTextColor(0xffffd36b);
+        name.setTextSize(20);
+        name.setGravity(Gravity.CENTER);
+        name.setPadding((int) (20 * d), (int) (26 * d), (int) (20 * d), 0);
+        box.addView(name);
+
+        ObjectAnimator spin = ObjectAnimator.ofFloat(ring, View.ROTATION, 0f, 360f);
+        spin.setDuration(1400);
+        spin.setRepeatCount(ValueAnimator.INFINITE);
+        spin.setInterpolator(new LinearInterpolator());
+        spin.start();
+        logo.setScaleX(.6f);
+        logo.setScaleY(.6f);
+        logo.animate().scaleX(1f).scaleY(1f).setDuration(600);
+        return box;
+    }
+
+    void hideSplash() {
+        if (splash == null) return;
+        final View v = splash;
+        splash = null;
+        web.setVisibility(View.VISIBLE);
+        v.animate().alpha(0f).setDuration(350).withEndAction(() -> ((ViewGroup) v.getParent()).removeView(v));
     }
 
     @Override protected void onActivityResult(int req, int res, Intent data) {
