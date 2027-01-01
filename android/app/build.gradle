@@ -2,5 +2,5 @@ plugins { id 'com.android.application' }
 android {
     namespace 'app'
     compileSdk 34
-    defaultConfig { applicationId 'online.techyatra.sbpujasamiti.app'; minSdk 29; targetSdk 34; versionCode 5; versionName '1.4' }
+    defaultConfig { applicationId 'online.techyatra.sbpujasamiti.app'; minSdk 29; targetSdk 34; versionCode 6; versionName '1.5' }
 }

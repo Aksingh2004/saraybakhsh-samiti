@@ -1,21 +1,14 @@
 package app;
 
-import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
 import android.app.Activity;
 import android.content.*;
-import android.graphics.*;
-import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.*;
 import android.print.PrintManager;
 import android.provider.MediaStore;
 import android.util.Base64;
-import android.view.*;
-import android.view.animation.LinearInterpolator;
-import android.view.animation.PathInterpolator;
 import android.webkit.*;
-import android.widget.*;
+import android.widget.Toast;
 import java.io.OutputStream;
 
 public class Main extends Activity {
@@ -33,26 +26,16 @@ public class Main extends Activity {
 
     WebView web;
     ValueCallback<Uri[]> picker;
-    View splash;
-    long start;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         web = new WebView(this);
         web.setBackgroundColor(0xff2a0926);
         web.setOverScrollMode(WebView.OVER_SCROLL_NEVER);
-        FrameLayout root = new FrameLayout(this);
-        root.addView(web);
-        splash = makeSplash();
-        root.addView(splash);
-        web.setVisibility(View.INVISIBLE);
-        setContentView(root);
-        start = SystemClock.uptimeMillis();
-        root.postDelayed(this::hideSplash, 6000);
+        setContentView(web);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
-        s.setUserAgentString(s.getUserAgentString() + " SBNative");
         web.addJavascriptInterface(new Bridge(), "SB");
         web.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
@@ -61,10 +44,7 @@ public class Main extends Activity {
                 open(new Intent(Intent.ACTION_VIEW, u));
                 return true;
             }
-            @Override public void onPageFinished(WebView v, String url) {
-                v.evaluateJavascript(JS, null);
-                v.postDelayed(Main.this::hideSplash, Math.max(0, 1800 - (SystemClock.uptimeMillis() - start)));
-            }
+            @Override public void onPageFinished(WebView v, String url) { v.evaluateJavascript(JS, null); }
             @Override public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
                 if (r.isForMainFrame()) v.loadDataWithBaseURL(null, "<meta name=viewport content='width=device-width'><body style='background:#2a0926;color:#ffd36b;text-align:center;padding-top:40vh;font-size:20px'>इंटरनेट कनेक्शन जाँचें<br><br><a style='color:#fff' href='" + HOME + "'>दोबारा कोशिश करें</a>", "text/html", "utf-8", null);
             }
@@ -79,94 +59,6 @@ public class Main extends Activity {
             }
         });
         web.loadUrl(HOME);
-    }
-
-    /* खुलने का एनिमेशन: वेबसाइट वाले #intro जैसा ही, पर Android में ताकि न अटके */
-    View makeSplash() {
-        final float d = getResources().getDisplayMetrics().density;
-        LinearLayout box = new LinearLayout(this);
-        box.setOrientation(LinearLayout.VERTICAL);
-        box.setGravity(Gravity.CENTER);
-        box.setClickable(true);
-        box.setBackground(new Drawable() {
-            final Paint p = new Paint();
-            @Override public void draw(Canvas c) {
-                float w = getBounds().width(), h = getBounds().height();
-                p.setShader(new RadialGradient(w * .5f, h * .4f, (float) Math.hypot(w * .5f, h * .6f),
-                    new int[]{0xff5a1747, 0xff2a0926, 0xff2a0926}, new float[]{0f, .65f, 1f}, Shader.TileMode.CLAMP));
-                c.drawRect(getBounds(), p);
-            }
-            @Override public void setAlpha(int a) {}
-            @Override public void setColorFilter(ColorFilter f) {}
-            @Override public int getOpacity() { return PixelFormat.OPAQUE; }
-        });
-
-        FrameLayout logo = new FrameLayout(this);
-        spin(logo, 150, 3, 1400, 360f);
-        spin(logo, 174, 1.5f, 2200, -360f);
-        ImageView img = new ImageView(this);
-        img.setImageResource(R.drawable.logo);
-        img.setOutlineProvider(new ViewOutlineProvider() {
-            @Override public void getOutline(View v, Outline o) { o.setOval(0, 0, v.getWidth(), v.getHeight()); }
-        });
-        img.setClipToOutline(true);
-        logo.addView(img, new FrameLayout.LayoutParams((int) (122 * d), (int) (122 * d), Gravity.CENTER));
-        box.addView(logo, new LinearLayout.LayoutParams((int) (174 * d), (int) (174 * d)));
-        logo.setAlpha(0f);
-        logo.setScaleX(.5f);
-        logo.setScaleY(.5f);
-        logo.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(700).setInterpolator(new PathInterpolator(.2f, 1.4f, .4f, 1f));
-
-        line(box, "सराय बख्श नवयुवक पूजा समिति", 0xffffd36b, 21, 0f, 14, 350).setTypeface(Typeface.DEFAULT_BOLD);
-        line(box, "॥ जय माता दी ॥", 0xffffe9c4, 16, .125f, 26, 650);
-        return box;
-    }
-
-    void spin(FrameLayout parent, int size, float width, int ms, float to) {
-        final float d = getResources().getDisplayMetrics().density;
-        final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-        p.setStyle(Paint.Style.STROKE);
-        p.setStrokeWidth(width * d);
-        View ring = new View(this) {
-            @Override protected void onDraw(Canvas c) {
-                float m = p.getStrokeWidth() / 2;
-                RectF r = new RectF(m, m, getWidth() - m, getHeight() - m);
-                p.setColor(0xffffc54a);
-                c.drawArc(r, 225, 90, false, p);
-                p.setColor(0xffff8a00);
-                c.drawArc(r, 45, 90, false, p);
-            }
-        };
-        parent.addView(ring, new FrameLayout.LayoutParams((int) (size * d), (int) (size * d), Gravity.CENTER));
-        ObjectAnimator a = ObjectAnimator.ofFloat(ring, View.ROTATION, 0f, to);
-        a.setDuration(ms);
-        a.setRepeatCount(ValueAnimator.INFINITE);
-        a.setInterpolator(new LinearInterpolator());
-        a.start();
-    }
-
-    TextView line(LinearLayout box, String text, int color, int sp, float spacing, int top, int delay) {
-        float d = getResources().getDisplayMetrics().density;
-        TextView t = new TextView(this);
-        t.setText(text);
-        t.setTextColor(color);
-        t.setTextSize(sp);
-        t.setLetterSpacing(spacing);
-        t.setGravity(Gravity.CENTER);
-        t.setPadding((int) (20 * d), (int) (top * d), (int) (20 * d), 0);
-        box.addView(t);
-        t.setAlpha(0f);
-        t.setTranslationY(16 * d);
-        t.animate().alpha(1f).translationY(0f).setStartDelay(delay).setDuration(600);
-        return t;
-    }
-
-    void hideSplash() {
-        if (splash == null) return;
-        final View v = splash;
-        splash = null;
-        web.setVisibility(View.VISIBLE);
-        v.animate().alpha(0f).scaleX(1.08f).scaleY(1.08f).setDuration(500).withEndAction(() -> ((ViewGroup) v.getParent()).removeView(v));
     }
 
     @Override protected void onActivityResult(int req, int res, Intent data) {
